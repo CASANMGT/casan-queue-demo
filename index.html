@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#edf6f4">
+<meta name="description" content="Prototipe antrean dan pengisian daya CASAN: tiket terakhir, status perimeter stasiun, pembayaran simulasi, dan perpanjangan pengisian.">
 <link rel="icon" href="data:image/png;base64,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">
 <title>CASAN — Antrean &amp; pengisian</title>
 <style>
@@ -306,6 +307,21 @@ header.shell{min-height:66px;background:#f8fcfa;padding-inline:max(22px,calc((10
 .mobile-demo{display:none}
 .stack{grid-template-columns:minmax(0,1fr)}
 .spread{min-width:0}
+.queue-window{display:flex;align-items:flex-start;gap:5px;margin-top:7px;color:var(--sub);font-variant-numeric:tabular-nums;line-height:1.4}
+.queue-window svg{width:15px;height:15px;margin-top:1px}
+.queue-meta{display:grid;gap:7px}
+.queue-meta .spread{gap:10px}
+.queue-meta strong{font-variant-numeric:tabular-nums;text-align:right}
+.location-card{display:grid;gap:9px}
+.location-card .location-head{align-items:flex-start}
+.location-card .location-head .glyph{width:38px;height:38px}
+.location-status{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid rgba(16,45,41,.14);padding-top:9px;flex-wrap:wrap}
+.location-status .small{font-weight:700}
+.location-detail{display:block;margin-top:2px}
+.location-actions{display:flex;flex-wrap:wrap;gap:7px}
+.location-actions .btn{min-height:44px;flex:1 1 auto}
+.presence-clock{font-variant-numeric:tabular-nums;font-weight:800;color:var(--deep)}
+.chip.neutral{background:#eef2f1;color:var(--sub)}
 .demo-summary{display:grid;gap:8px}
 dialog .sheet-head{align-items:center}
 dialog label{display:block;font-weight:680;font-size:.875rem}
@@ -439,8 +455,8 @@ const scenes = [
 const sceneList = scenes.flatMap(([, items]) => items);
 let state, screen, noticeBack, permissionBack, clockShift, toastTimer, lastFocus, sheetType;
 const stations = {
-  "QBIG Casan": {address:"Jl. BSD Raya Utama, Tangerang", map:"QBIG BSD City", port:45, connector:"M23"},
-  "Casan Cipete": {address:"Cipete Dalam 6, Jakarta Selatan", map:"Casan Cipete Dalam 6", port:21, connector:"M23"}
+  "QBIG Casan": {address:"Jl. BSD Raya Utama, Tangerang", map:"QBIG BSD City", port:45, connector:"M23", radius:120},
+  "Casan Cipete": {address:"Cipete Dalam 6, Jakarta Selatan", map:"Casan Cipete Dalam 6", port:21, connector:"M23", radius:90}
 };
 const stationAddress = name => stations[name].address;
 const portLabel = (name, number) => "Charger " + stations[name].port + " · Soket " + number;
@@ -495,10 +511,10 @@ function releaseSocket(name,number){
 function initial() {
   return {
     network:{
-      "QBIG Casan":{queue:["qbig-1",riderKey],sockets:{1:"busy",2:"busy"}},
-      "Casan Cipete":{queue:[],sockets:{1:"free",2:"busy"}}
+      "QBIG Casan":{queue:["qbig-1",riderKey],sockets:{1:"busy",2:"busy"},openedAt:Date.now()-25*60000,lastTicket:6,lastTicketAt:Date.now()-4*60000},
+      "Casan Cipete":{queue:[],sockets:{1:"free",2:"busy"},openedAt:Date.now()-40*60000,lastTicket:0,lastTicketAt:null}
     },
-    phase:"waiting",site:"QBIG Casan",destination:"QBIG Casan",ticket:6,socket:1,presence:null,
+    phase:"waiting",site:"QBIG Casan",destination:"QBIG Casan",ticket:6,socket:1,presence:null,locationAttempt:null,
     locationMode:"onsite",extensionDeadline:null,extensionUsed:false,extensionFailed:false,balance:50000,
     finishReason:null,priorEnergy:0,priorPaid:0,lastChecked:null,deadline:null,energy:2,mode:"energy",
     permission:false,voucher:false,connector:"M23",reminder:false,notices:[],verified:false,order:1,
@@ -517,12 +533,12 @@ const formatClock = seconds => [Math.floor(seconds/60),seconds%60].map(n=>String
 const timeLeft = () => formatClock(remaining());
 const extensionLeft = () => Math.max(0,Math.ceil(((state.extensionDeadline??now())-now())/1000));
 const atStation = name => state.locationMode==="onsite" && state.presence?.station===name && state.presence.until>now();
-const verifyPresence = name => { state.presence={station:name,until:now()+60000}; };
+const verifyPresence = name => { state.presence={station:name,until:now()+60000}; state.locationAttempt={station:name,result:"inside",at:now()}; };
 const canExtend = () => state.phase==="extend" && extensionLeft()>0 && !state.extensionUsed && queueCount(state.site)===0;
 const locationIssues = {
-  outside:["Kamu belum berada di stasiun","Datang ke stasiun ini, lalu cek lokasi lagi.","Di luar area stasiun"],
-  "location-denied":["Akses lokasi belum diizinkan","Izinkan akses lokasi di pengaturan perangkat, lalu coba lagi di stasiun.","Izin lokasi ditolak"],
-  "location-weak":["Lokasi belum cukup akurat","Coba di area terbuka atau hubungi petugas stasiun untuk verifikasi.","Sinyal lokasi lemah"]
+  outside:["Kamu belum berada di stasiun","Datang ke stasiun ini, lalu cek lokasi lagi.","Di luar area"],
+  "location-denied":["Akses lokasi belum diizinkan","Izinkan akses lokasi di pengaturan perangkat, lalu coba lagi di stasiun.","Izin ditolak"],
+  "location-weak":["Lokasi belum cukup akurat","Coba di area terbuka atau hubungi petugas stasiun untuk verifikasi.","Akurasi rendah"]
 };
 const endingCopy = {
   expired:"Batas 2 menit sudah habis. Sesi tidak bisa diperpanjang.",
@@ -531,6 +547,26 @@ const endingCopy = {
   ended:"Sesi berakhir atas pilihanmu."
 };
 const localTime = at => new Intl.DateTimeFormat("id-ID",{timeZone:"Asia/Jakarta",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).format(at ?? now());
+const stationMeta = name => state.network[name];
+const lastTicket = name => stationMeta(name).lastTicket||0;
+const queueWindowText = name => {
+  const meta=stationMeta(name);
+  return meta.lastTicket
+    ? `Tiket terakhir #${meta.lastTicket} · ${localTime(meta.lastTicketAt??meta.openedAt)} WIB`
+    : `Antrean dibuka ${localTime(meta.openedAt)} WIB · belum ada tiket`;
+};
+const nextTicket = name => {
+  const meta=stationMeta(name);
+  meta.lastTicket=(meta.lastTicket||0)+1;
+  meta.lastTicketAt=now();
+  return meta.lastTicket;
+};
+const presenceLeft = () => state.presence ? Math.max(0,Math.ceil((state.presence.until-now())/1000)) : 0;
+const locationStatus = {
+  outside:{label:"Di luar area",tone:"warn",copy:"Kamu berada di luar perimeter stasiun. Datang lebih dekat, lalu cek lagi."},
+  "location-denied":{label:"Izin ditolak",tone:"danger",copy:"Akses lokasi belum diizinkan. Izinkan di pengaturan perangkat, lalu coba lagi."},
+  "location-weak":{label:"Akurasi rendah",tone:"warn",copy:"Sinyal lokasi belum cukup akurat. Coba di area terbuka atau minta bantuan petugas."}
+};
 function noticeData(type, deadline=localTime(state.deadline), site=state.site) {
   const port = portLabel(site,state.socket);
   return {
@@ -593,10 +629,13 @@ function scenario(view) {
     state.network["QBIG Casan"].sockets[1]="free";
     state.site="Casan Cipete";
     state.network[state.site].queue=["cipete-1",riderKey];
+    state.network[state.site].lastTicket=2;
+    state.network[state.site].lastTicketAt=now()-8*60000;
+    state.ticket=2;
     verifyPresence(state.destination);
   }
   if(["called","payment","review-pay"].includes(view)){stationQueue(state.site).length=0;reserve(view==="called"?263:228);}
-  if(locationIssues[view]){state.phase="none";state.locationMode=view;}
+  if(locationIssues[view]){state.phase="none";state.locationMode=view;state.locationAttempt={station:state.destination,result:view,at:now()};}
   if(["pending","expired","fault","failed","ready","charging","extend","handover","complete"].includes(view)) {
     stationQueue(state.site).length=0;
     if(["ready","charging","extend","handover","complete"].includes(view)){
@@ -605,7 +644,7 @@ function scenario(view) {
     if(view==="fault")state.network[state.site].sockets[state.socket]="fault";
     if(["extend","handover","complete"].includes(view))state.delivered=state.energy;
     if(view==="extend"){state.connected=true;state.extensionDeadline=now()+120000;}
-    if(view==="handover"){state.finishReason="queued";stationQueue(state.site).push("demo-next");}
+    if(view==="handover"){state.finishReason="queued";stationQueue(state.site).push("demo-next");nextTicket(state.site);}
     if(view==="charging"){state.startedAt=now();state.connected=true;}
     if(view==="complete")state.network[state.site].sockets[state.socket]="free";
     state.reservationId=nextId("reservation");
@@ -644,7 +683,7 @@ function noticeCardExample(kind,time) {
 function priceCard(full=true,heading=true) {
   return card(`<div class="costs">${heading?'<h3 class="section">Rincian biaya</h3>':""}<div class="spread"><span>Energi ${state.energy} kWh</span><strong class="amount">${rupiah(charge())}</strong></div><div class="spread"><span>Biaya layanan</span><strong class="amount">Rp500</strong></div>${state.voucher?'<div class="spread"><span>Voucher demo</span><strong class="amount">−Rp500</strong></div>':""}${full?`<div class="spread divider"><strong>Total</strong><strong class="amount">${rupiah(total())}</strong></div>`:""}</div>`);
 }
-const headers={home:"Beranda",locations:"Lokasi pengisian",station:"Detail stasiun",onsite:"Detail stasiun",join:"Gabung antrean",switch:"Pindah stasiun",waiting:"Antrean saya",called:"Antrean saya",expired:"Antrean saya",cancelled:"Antrean saya",fault:"Antrean saya",payment:"Atur pengisian","review-pay":"Konfirmasi pembayaran",outside:"Verifikasi lokasi","location-denied":"Verifikasi lokasi","location-weak":"Verifikasi lokasi",pending:"Status pembayaran",failed:"Status pembayaran",ready:"Siap mengisi daya",charging:"Pengisian aktif",extend:"Perpanjang pengisian",handover:"Serahkan soket",complete:"Pengisian selesai",notices:"Notifikasi",permission:"Izin notifikasi"};
+const headers={home:"Beranda",locations:"Lokasi pengisian",station:"Detail stasiun",onsite:"Detail stasiun",join:"Gabung antrean",switch:"Pindah stasiun",waiting:"Antrean saya",called:"Antrean saya",expired:"Antrean saya",cancelled:"Antrean saya",fault:"Antrean saya",payment:"Atur pengisian","review-pay":"Konfirmasi pembayaran",outside:"Lokasi stasiun","location-denied":"Lokasi stasiun","location-weak":"Lokasi stasiun",pending:"Status pembayaran",failed:"Status pembayaran",ready:"Siap mengisi daya",charging:"Pengisian aktif",extend:"Perpanjang pengisian",handover:"Serahkan soket",complete:"Pengisian selesai",notices:"Notifikasi",permission:"Izin notifikasi"};
 const backTargets={station:"locations",onsite:"station",join:"onsite",payment:"queue","review-pay":"payment",outside:"onsite","location-denied":"onsite","location-weak":"onsite",switch:"onsite",permission:"return-permission",notices:"return-notices"};
 function nav() {
   const tabs=[["Beranda","home","home"],["Lokasi","locations","pin"],["Check-in","nearby","pin"],["Antrean","queue","people"]];
@@ -659,6 +698,32 @@ function queueLabel(name){
   const includesRider=stationQueue(name).includes(riderKey);
   return `<span class="station-queue" data-queue-station="${name}" data-queue-count="${count}">${icon("people")}<strong>${count} dalam antrean</strong>${includesRider?" · termasuk kamu":""}</span>`;
 }
+function queueWindowCard(name){
+  const meta=stationMeta(name);
+  return card(`<div class="spread"><h3 class="section">Antrean stasiun</h3>${badge("Dibuka","")}</div><div class="queue-meta"><div class="spread"><span class="small">Antrean dibuka</span><strong>${localTime(meta.openedAt)} WIB</strong></div><div class="spread"><span class="small">Tiket terakhir</span><strong>${meta.lastTicket?`#${meta.lastTicket} · ${localTime(meta.lastTicketAt??meta.openedAt)} WIB`:"Belum ada"}</strong></div></div>`);
+}
+function locationCard(name){
+  const attempt=state.locationAttempt?.station===name?state.locationAttempt:null;
+  const inside=atStation(name);
+  const radius=stations[name].radius;
+  let label="Belum dicek",tone="neutral",copy="Kami cek apakah kamu berada di dalam perimeter stasiun sebelum bergabung. Demo ini memakai lokasi simulasi.",detail=`Perimeter ±${radius} m · minimum akurasi 50 m.`,action=button("Cek lokasi sekarang","check-location-now","","pin");
+  if(inside){
+    label="Di dalam area";tone="";copy="Kamu berada di dalam perimeter stasiun. Verifikasi berlaku 60 detik dan dipakai saat konfirmasi.";
+    detail=`Terverifikasi ${localTime(attempt?.at??now())} WIB · sisa <strong class="presence-clock" data-presence-clock>${formatClock(presenceLeft())}</strong>`;
+    action=button("Cek ulang lokasi","check-location-now","secondary","pin");
+  } else if(attempt?.result==="inside"||attempt?.result==="expired"){
+    label="Perlu cek ulang";tone="warn";copy="Verifikasi lokasi sebelumnya sudah habis. Cek lagi sebelum bergabung.";
+    detail="Verifikasi berlaku 60 detik.";
+  } else if(attempt && locationStatus[attempt.result]){
+    const issue=locationStatus[attempt.result];
+    label=issue.label;tone=issue.tone;copy=issue.copy;
+    detail=attempt.result==="outside"?`Jarak simulasi ≈${radius+60} m dari stasiun.`:attempt.result==="location-weak"?"Akurasi simulasi ±80 m · minimum 50 m.":"Izin lokasi belum diberikan.";
+    action=button("Cek lokasi lagi","check-location-now","","pin");
+  }
+  const demoAction=attempt&&!inside?button("Ubah hasil lokasi","location-settings","plain"):"";
+  const style=inside?"location-card mint":tone==="danger"?"location-card rose":tone==="warn"?"location-card warm":"location-card";
+  return card(`<div class="row location-head"><span class="glyph">${icon("pin")}</span><div><strong>Lokasi stasiun</strong><p class="fine">Perimeter ±${radius} m · simulasi</p></div></div><p class="small">${copy}</p><div class="location-status"><span class="small">Status perimeter</span>${badge(label,tone)}</div><p class="fine location-detail">${detail}</p><div class="location-actions">${action}${demoAction}</div>`,style);
+}
 function stationRows(){
   const rows=[["QBIG Casan","qbig-site"],["Casan Cipete","other-site"]].map(([name,action])=>{
     const owned=state.site===name&&holdsSocket();
@@ -667,7 +732,7 @@ function stationRows(){
     const availableTone=owned?socketState(name,state.socket)[1]:free&&isCompatible(name)?"":"warn";
     const compatibility=isCompatible(name)?"":badge("Konektor berbeda","warn");
     const priority=free&&queueCount(name)?badge("Antrean diprioritaskan","warn"):"";
-    return `<article class="card station-result" data-name="${name.toLowerCase()}" data-search="${(name+" "+stationAddress(name)).toLowerCase()}"><div class="spread"><div class="row">${photo("thumb station-thumbnail")}<div><h3 class="section">${name}</h3><p class="fine station-subline">${stationAddress(name)}</p></div></div><button class="btn plain mini" data-do="${action}" aria-label="Lihat ${name}">${icon("arrow")}</button></div><div class="station-flags">${badge(available,availableTone)}${compatibility}${priority}${queueLabel(name)}</div></article>`;
+    return `<article class="card station-result" data-name="${name.toLowerCase()}" data-search="${(name+" "+stationAddress(name)).toLowerCase()}"><div class="spread"><div class="row">${photo("thumb station-thumbnail")}<div><h3 class="section">${name}</h3><p class="fine station-subline">${stationAddress(name)}</p></div></div><button class="btn plain mini" data-do="${action}" aria-label="Lihat ${name}">${icon("arrow")}</button></div><div class="station-flags">${badge(available,availableTone)}${compatibility}${priority}${queueLabel(name)}</div><p class="fine queue-window">${icon("clock")} ${queueWindowText(name)}</p></article>`;
   });
   return '<div class="compact-list station-directory">'+rows.join("")+"</div>";
 }
@@ -679,24 +744,26 @@ function mainContent(){
     case "home":{
       const summaries={waiting:leader,called:"Giliranmu tiba",fault:"Menunggu soket pengganti",pending:"Pembayaran diperiksa",ready:state.pendingFault?"Menunggu soket pengganti":"Sambungkan motor untuk mulai",charging:"Pengisian sedang berjalan",extend:"Perpanjang pengisian",handover:"Waktunya kosongkan soket",expired:"Giliranmu berakhir",failed:"Pembayaran gagal",complete:"Pengisian selesai"};
       const active=summaries[state.phase];
-      const top = active ? card(`<div class="spread"><div class="row"><span class="glyph">${icon(state.phase==="charging"?"bolt":state.phase==="called"?"clock":"people")}</span><div>${badge(state.phase==="waiting"?"Antrean aktif":"Status sesi")}<p class="small" style="margin-top:4px">${state.site}</p></div></div><span class="ticket">#${state.ticket}</span></div><h2 class="title" style="margin:8px 0">${active}</h2>${state.phase==="waiting"?'<p class="small">Kami kabari saat soket siap untukmu.</p>':state.phase==="extend"?`<p class="small">Sisa waktu <strong data-extension-clock>${formatClock(extensionLeft())}</strong></p>`:""}${state.phase==="called" ? `<p class="small">Sisa waktu <strong data-clock>${timeLeft()}</strong></p>`:""}${button(state.phase==="waiting"?"Lihat antrean":state.phase==="charging"?"Pantau pengisian":state.phase==="extend"?"Lihat perpanjangan":"Lihat status","queue","block","arrow")}`,"home-ticket mint stack") : "";
+      const top = active ? card(`<div class="spread"><div class="row"><span class="glyph">${icon(state.phase==="charging"?"bolt":state.phase==="called"?"clock":"people")}</span><div>${badge(state.phase==="waiting"?"Antrean aktif":"Status sesi")}<p class="small" style="margin-top:4px">${state.site}</p></div></div><span class="ticket">#${state.ticket}</span></div><h2 class="title" style="margin:8px 0">${active}</h2>${state.phase==="waiting"?`<p class="small">Kami kabari saat soket siap untukmu.</p><p class="fine queue-window">${icon("clock")} ${queueWindowText(state.site)}</p>`:state.phase==="extend"?`<p class="small">Sisa waktu <strong data-extension-clock>${formatClock(extensionLeft())}</strong></p>`:""}${state.phase==="called" ? `<p class="small">Sisa waktu <strong data-clock>${timeLeft()}</strong></p>`:""}${button(state.phase==="waiting"?"Lihat antrean":state.phase==="charging"?"Pantau pengisian":state.phase==="extend"?"Lihat perpanjangan":"Lihat status","queue","block","arrow")}`,"home-ticket mint stack") : "";
       return [title("Mau ngecas di mana?"),searchBox,top,`<div class="spread"><h3 class="section">Stasiun pengisian</h3>${button("Lihat semua","locations","plain")}</div>`,stationRows(),`<div class="grid3">${button("Check-in","nearby","secondary shortcut","pin")}${button("Sewa motor","rent","secondary shortcut","bike")}${button("Bantuan","help","secondary shortcut","headset")}</div>`,`<article class="promo">${photo("promo-img")}<div><strong>Charging dekat.<br>Perjalanan lancar.</strong><p class="fine">Cari soket yang cocok dengan motormu.</p></div></article>`].join("");
     }
     case "locations":return title("Cari stasiun","Bandingkan soket yang tersedia dan jumlah pengendara yang menunggu.")+searchBox+stationRows();
     case "station":case "onsite":case "join":{
-      const onsite=screen!=="station";
       const mine=state.site===state.destination&&(state.phase==="waiting"||holdsSocket());
       const mineQueue=mine&&state.phase==="waiting";
       const owned=state.site===state.destination&&holdsSocket();
       const compatible=state.connector===stations[state.destination].connector;
       const freeSockets=[1,2].filter(number=>socketState(state.destination,number)[0]==="Tersedia");
       const queueHere=queueCount(state.destination);
+      const activeElsewhere=state.site!==state.destination&&state.phase!=="none"&&!["expired","cancelled","complete"].includes(state.phase)&&!(state.phase==="failed"&&!state.deadline);
       const availabilityHeading=owned?socketState(state.destination,state.socket)[0]:!compatible?"Konektor belum cocok":freeSockets.length?`${freeSockets.length} soket tersedia`:"Soket yang cocok penuh";
-      const availabilityCopy=owned?portLabel(state.destination,state.socket):!compatible?`Stasiun ini menyediakan ${stations[state.destination].connector}. ${freeSockets.length?`${freeSockets.length} soket tersedia untuk pengendara lain.`:"Tidak ada soket kosong saat ini."}`:freeSockets.length?(queueHere?`${portLabel(state.destination,freeSockets[0])} diprioritaskan untuk ${queueHere} pengendara yang menunggu.`:`${portLabel(state.destination,freeSockets[0])} bisa dipesan setelah verifikasi lokasi.`):mineQueue?"Antreanmu menunggu soket yang cocok. Kami kabari saat soket siap.":"Cek lokasi untuk bergabung dalam antrean.";
+      const availabilityCopy=owned?portLabel(state.destination,state.socket):!compatible?`Stasiun ini menyediakan ${stations[state.destination].connector}. ${freeSockets.length?`${freeSockets.length} soket tersedia untuk pengendara lain.`:"Tidak ada soket kosong saat ini."}`:freeSockets.length?(queueHere?`${portLabel(state.destination,freeSockets[0])} diprioritaskan untuk ${queueHere} pengendara yang menunggu.`:`${portLabel(state.destination,freeSockets[0])} bisa dipesan setelah lokasi terverifikasi.`):mineQueue?"Antreanmu menunggu soket yang cocok. Kami kabari saat soket siap.":"Cek lokasi untuk bergabung dalam antrean.";
       const availabilityTone=owned?(socketState(state.destination,state.socket)[1]||"mint"):compatible&&freeSockets.length?"mint":"warm";
-      return photo("hero")+title(state.destination,stationAddress(state.destination))+`<div class="station-flags">${badge("Buka 24 jam")}${queueLabel(state.destination)}</div>`+card(`<div class="go-to-row">${detail("bike","Motor & konektor","Motor saya · "+state.connector)}${button("Cek","connector","plain mini")}</div>`)+
+      return photo("hero")+title(state.destination,stationAddress(state.destination))+`<div class="station-flags">${badge("Buka 24 jam")}${queueLabel(state.destination)}</div>`+queueWindowCard(state.destination)+
+        (mineQueue?card(detail("people","Kamu sudah dalam antrean","Nomor #"+state.ticket+" · "+(aheadAt(state.site)?aheadAt(state.site)+" orang di depanmu.":"Kamu berikutnya.")),"mint"):mine?card(detail("pin","Sesi aktif di stasiun ini","Lihat status untuk langkah berikutnya."),"mint"):locationCard(state.destination))+
+        (activeElsewhere&&!mine?card(detail("info",(state.phase==="waiting"?"Antrean aktif":"Sesi aktif")+" di "+state.site,state.phase==="waiting"?(targetAvailable()?(atStation(state.destination)?"Lokasi terverifikasi. Lanjutkan pindah; antrean lama tetap aktif sampai pindah berhasil.":"Cek lokasi untuk pindah. Antrean lama tetap aktif sampai pindah berhasil."):"Soket tujuan penuh. Antrean lama tetap aktif; coba lagi nanti."):"Selesaikan atau keluar dari sesi itu sebelum bergabung di stasiun ini."),"warm"):"")+
         card(detail(owned||freeSockets.length?"plug":!compatible?"bike":"people",availabilityHeading,availabilityCopy),availabilityTone)+
-        (mineQueue?card(detail("people","Kamu sudah dalam antrean","Nomor #"+state.ticket+" · "+(aheadAt(state.site)?aheadAt(state.site)+" orang di depanmu.":"Kamu berikutnya.")),"mint"):mine?card(detail("pin","Sesi aktif di stasiun ini","Lihat status untuk langkah berikutnya."),"mint"):card(detail("pin",atStation(state.destination)?"Lokasi terverifikasi":onsite?"Verifikasi lokasi":"Gabung setelah tiba","Reservasi dan antrean hanya tersedia dari lokasi stasiun."),atStation(state.destination)?"mint":""))+
+        card(`<div class="go-to-row">${detail("bike","Motor & konektor","Motor saya · "+state.connector)}${button("Cek","connector","plain mini")}</div>`)+
         '<h3 class="section">Soket pengisian</h3>'+
         [1,2].map(n=>{
           const [label,tone]=socketState(state.destination,n);
@@ -705,7 +772,7 @@ function mainContent(){
         '<details class="card"><summary>Tarif & informasi biaya <span>+</span></summary><p class="small">Contoh demo: Rp2.466/kWh + Rp500 per sesi. Rincian ditampilkan sebelum pembayaran.</p></details>';
     }
     case "waiting":
-      return stationLink()+card(`<div class="stack">${badge("Antrean aktif")}<div><p class="small">Posisi antrean</p><div class="big">${aheadAt(state.site)+1}</div><h2 class="section">${leader}</h2></div><div class="spread ticket-divider"><p class="small">Nomor antreanmu</p><strong class="ticket">#${state.ticket}</strong></div></div>`,"mint queue-hero")+
+      return stationLink()+card(`<div class="stack">${badge("Antrean aktif")}<div><p class="small">Posisi antrean</p><div class="big">${aheadAt(state.site)+1}</div><h2 class="section">${leader}</h2></div><div class="spread ticket-divider"><p class="small">Nomor antreanmu</p><strong class="ticket">#${state.ticket}</strong></div><p class="fine queue-window">${icon("clock")} ${queueWindowText(state.site)}</p></div>`,"mint queue-hero")+
         card(detail("clock","Waktu tunggu belum tersedia","Pantau posisimu sambil menunggu soket yang cocok."))+
         card(timeline([["done","Sudah bergabung","Antreanmu tercatat."],["current","Menunggu giliran","Tetap di sekitar stasiun."],["later","Atur sesi & mulai","Kirim pembayaran dalam 5 menit setelah dipanggil."]]))+
         card(`<div class="go-to-row">${detail("bell",state.permission?"Pratinjau notifikasi aktif":"Notifikasi giliran",state.permission?"Tetap di sekitar stasiun.":"Pantau juga statusmu di sini.")}${button("Atur","permission","plain mini")}</div>`);
@@ -718,8 +785,8 @@ function mainContent(){
         `<div class="go-to-row">${detail("wallet","Saldo demo","Pembayaran simulasi")}${button(state.voucher?"Ubah voucher":"Voucher","voucher","plain")}</div>`+
         '<details class="card disclosure" open><summary>Rincian biaya</summary>'+priceCard(true,false)+"</details>";
     case "outside":case "location-denied":case "location-weak":{
-      const [heading,copy,label]=locationIssues[screen];
-      return title(heading,copy)+card(detail("pin",state.destination,label),"warm")+
+      const [heading]=locationIssues[screen];
+      return title(heading,"Status perimeter dan langkah pemulihan.")+locationCard(state.destination)+queueWindowCard(state.destination)+
         (state.phase==="waiting"?card(detail("people","Antrean lamamu tetap aktif",state.site+" · Nomor #"+state.ticket),"mint"):"");
     }
     case "review-pay":
@@ -751,9 +818,9 @@ function mainContent(){
         card(`<div class="receipt"><div class="spread"><span>Energi disalurkan</span><strong>${energyText(state.priorEnergy+state.delivered)} kWh</strong></div><div class="spread"><span>Energi dipesan</span><strong>${state.extensionUsed?state.energy+state.baseEnergy:state.energy} kWh</strong></div><div class="spread divider"><span>Total dibayar</span><strong>${rupiah(state.priorPaid+(state.extensionUsed?2466:(state.paymentAmount??total())))}</strong></div></div>`,"mint");
     case "expired":
       return stationLink()+feature("Waktu giliran habis","Batas 5 menit sudah lewat. Soket diteruskan ke pengguna berikutnya.","clock","amber")+
-        card(detail("pin","Masih di lokasi?","Verifikasi lokasi untuk mendapatkan urutan baru."));
+        card(detail("pin","Masih di lokasi?","Buka detail stasiun, lalu cek status perimeter untuk urutan baru."));
     case "cancelled":
-      return station()+title("Kamu sudah keluar antrean","Posisi antreanmu telah dilepas.")+card(detail("pin","Ingin antre lagi?","Verifikasi lokasi untuk mendapat urutan baru."));
+      return station()+title("Kamu sudah keluar antrean","Posisi antreanmu telah dilepas.")+card(detail("pin","Ingin antre lagi?","Buka detail stasiun, lalu cek status perimeter."));
     case "fault":
       return station()+badge("Gangguan terverifikasi","warn")+title("Kami cari soket pengganti","Soket yang ditetapkan sedang mengalami gangguan.")+socket()+
         card(detail("people","Posisimu tetap dijaga","Kamu tidak kehilangan giliran karena gangguan ini."),"mint")+
@@ -761,8 +828,10 @@ function mainContent(){
     case "switch":
       return title("Pindah ke "+state.destination+"?","Kamu masih punya antrean aktif di "+state.site+".")+
         card(detail("people","Antrean saat ini · "+state.site,"Nomor #"+state.ticket+" · Posisi "+(aheadAt(state.site)+1)),"route-card")+
+        `<p class="fine queue-window">${icon("clock")} ${queueWindowText(state.site)}</p>`+
         `<div class="route-line" aria-hidden="true">↓</div>`+
         card(detail("plug","Soket tujuan · "+state.destination,portLabel(state.destination,candidateSocket(state.destination)||1)+" tersedia dan cocok"),"route-card") +
+        `<p class="fine queue-window">${icon("clock")} ${queueWindowText(state.destination)}</p>`+
         card(detail("info","Pindah setelah soket baru dipesan","Jika soket baru tidak bisa dipesan, antrean lama tetap aktif."),"mint");
     case "permission":
       return title("Jangan lewatkan giliranmu","Pilih apakah demo menampilkan pratinjau notifikasi saat status antrean atau pengisian berubah.")+
@@ -779,27 +848,38 @@ function mainContent(){
   }
   return "";
 }
+function stationActions(){
+  const mine=state.site===state.destination&&(state.phase==="waiting"||holdsSocket());
+  const active=state.phase!=="none"&&!["expired","cancelled","complete"].includes(state.phase)&&!(state.phase==="failed"&&!state.deadline);
+  const attempt=state.locationAttempt?.station===state.destination?state.locationAttempt.result:null;
+  const recovery=attempt==="location-denied"||attempt==="location-weak"?button("Hubungi bantuan","help","secondary"):button("Petunjuk ke stasiun","directions","secondary");
+  if(mine)return actionBar(button(state.phase==="waiting"?"Lihat antrean":"Lihat status","queue","","arrow"),button("Petunjuk ke stasiun","directions","secondary"));
+  if(active){
+    if(state.phase==="waiting"&&state.site!==state.destination&&atStation(state.destination)&&targetAvailable())return actionBar(button("Pindah & lanjutkan","switch","","swap"),button("Tetap di antrean","queue","secondary"));
+    return actionBar(button("Lihat status sesi","queue","","arrow"),recovery);
+  }
+  if(atStation(state.destination)&&!isCompatible(state.destination))return actionBar(button("Konektor belum cocok","connector","secondary"),recovery);
+  if(atStation(state.destination))return actionBar(button(targetAvailable()?"Pesan soket":"Gabung antrean","open-join","","arrow"),recovery);
+  return actionBar(recovery);
+}
 function screenActions(){
   switch(screen){
     case "home":case "locations":return nav();
-    case "station":return state.site===state.destination&&(state.phase==="waiting"||holdsSocket())
-      ? actionBar(button(state.phase==="waiting"?"Lihat antrean":"Lihat status","queue","","arrow"),button("Petunjuk ke stasiun","directions","secondary"))
-      : actionBar(button("Verifikasi lokasi","check-location","","pin"),button("Petunjuk ke stasiun","directions","secondary"));
-    case "onsite":case "join":return actionBar(button("Verifikasi lokasi","check-location","","pin"),button("Cara mengantre","guide","secondary"));
+    case "station":case "onsite":case "join":return stationActions();
     case "waiting":return actionBar(button("Lihat stasiun lain","locations","secondary","pin"),button("Keluar antrean","leave","subtle-danger"));
     case "called":return actionBar(button("Lanjut ke pengisian","payment","","arrow"),`<div class="grid2">${button("Soket bermasalah?","report","plain")}${button("Lewati giliran","leave","danger")}</div>`);
-    case "outside":case "location-denied":case "location-weak":return actionBar(button("Cek lokasi lagi","check-location","","pin"),button(screen==="outside"?"Petunjuk ke stasiun":"Hubungi bantuan",screen==="outside"?"directions":"help","secondary"));
+    case "outside":case "location-denied":case "location-weak":return actionBar(button(screen==="outside"?"Petunjuk ke stasiun":"Hubungi bantuan",screen==="outside"?"directions":"help","secondary"));
     case "review-pay":return actionBar(button("Simulasikan pembayaran","pay","","wallet"),button("Ubah pilihan","payment","secondary"));
     case "payment":return actionBar(`<div class="checkout-footer"><div><span class="small">Total pembayaran</span><strong class="ticket amount">${rupiah(total())}</strong></div>${payButton()}</div>`);
     case "pending":return actionBar(button("Cek status pembayaran","check-payment"),button("Hubungi bantuan","help","secondary"));
-    case "failed":return actionBar(state.deadline?button("Coba bayar lagi","payment"):button("Verifikasi lokasi untuk antre lagi","recheck-location","","pin"),button("Hubungi bantuan","help","secondary"));
+    case "failed":return actionBar(state.deadline?button("Coba bayar lagi","payment"):button("Buka detail stasiun","my-station","","pin"),button("Hubungi bantuan","help","secondary"));
     case "ready":return actionBar(state.pendingFault?"":state.connected?button("Mulai pengisian","start-charge","","bolt"):button("Konfirmasi konektor terpasang","connect","","plug"),button("Hubungi bantuan","help","secondary"));
     case "charging":return actionBar(button("Akhiri pengisian","stop-charge","danger"),button("Kembali ke beranda","home","secondary"));
     case "extend":return actionBar(button("Bayar & lanjutkan · "+rupiah(2466),"confirm-extension","","wallet"),button("Selesai & kosongkan soket","end-window","secondary"));
     case "handover":return actionBar(button("Simulasikan soket sudah kosong","confirm-clear","","check"),button("Hubungi bantuan","help","secondary"));
     case "complete":return actionBar(button("Kembali ke beranda","home"),button("Lihat stasiun","my-station","secondary"));
     case "fault":return actionBar(button("Pantau antrean","queue"),button("Hubungi bantuan","help","secondary"),button("Keluar antrean","leave","danger"));
-    case "expired":case "cancelled":return actionBar(button("Verifikasi lokasi untuk antre lagi","recheck-location","","pin"),button("Cari stasiun lain","locations","secondary"));
+    case "expired":case "cancelled":return actionBar(button("Buka detail stasiun","my-station","","pin"),button("Cari stasiun lain","locations","secondary"));
     case "switch":return actionBar(button("Pindah & lanjutkan","confirm-switch","","swap"),button("Tetap di antrean lama","queue","secondary"));
     case "permission":return actionBar(button(state.permission?"Nonaktifkan pratinjau":"Aktifkan notifikasi","permission-toggle","","bell"),button("Kembali","return-permission","plain"));
     case "notices":return actionBar(state.notices.some(item=>!item.read)?button("Tandai semua dibaca","read-all","secondary","check"):"",button("Pengaturan notifikasi","permission","plain","bell"));
@@ -867,16 +947,14 @@ function openSheet(type){
   const dialogs={
     leave:[state.phase==="called"?"Lewati giliran?":"Keluar dari antrean?",`<p class="small">${state.site} · Nomor #${state.ticket}</p><p>Posisimu akan dilepas. Jika bergabung lagi, kamu mendapat urutan baru.</p>`,button("Tetap antre","close-sheet")+button(state.phase==="called"?"Lewati giliran":"Keluar antrean","confirm-leave","danger")],
     join:[booking?"Pesan soket?":"Gabung antrean?",
-      card(detail("check","Lokasi stasiun terverifikasi",state.destination+" · "+state.connector),"mint")+
+      card(detail("check","Lokasi stasiun terverifikasi",state.destination+" · "+state.connector+" · berlaku s.d. "+(state.presence?localTime(state.presence.until):"—")+" WIB"),"mint")+
+      `<p class="fine queue-window">${icon("clock")} ${queueWindowText(state.destination)}</p>`+
       (booking
-        ? card(detail("plug",portLabel(state.destination,candidateSocket(state.destination)),"Soket tersedia sekarang."))+'<p>Setelah memesan, kamu punya 5 menit untuk mengirim pembayaran.</p>'
-        : card(`<div class="spread"><div><p class="small">Posisi setelah bergabung</p><strong class="ticket">${queueCount(state.destination)+1}</strong></div><div><p class="small">Di depanmu</p><strong class="ticket">${queueCount(state.destination)} orang</strong></div></div>`)+'<p>Setelah dipanggil, kamu punya 5 menit untuk mengirim pembayaran.</p><p class="small">Waktu tunggu belum tersedia.</p>'),
+        ? card(detail("plug",portLabel(state.destination,candidateSocket(state.destination)),`Soket tersedia sekarang. Tiket barumu #${lastTicket(state.destination)+1}.`))+'<p>Setelah memesan, kamu punya 5 menit untuk mengirim pembayaran.</p>'
+        : card(`<div class="spread"><div><p class="small">Posisi setelah bergabung</p><strong class="ticket">${queueCount(state.destination)+1}</strong></div><div><p class="small">Di depanmu</p><strong class="ticket">${queueCount(state.destination)} orang</strong></div></div><p class="fine">Tiket barumu #${lastTicket(state.destination)+1}.</p>`)+'<p>Setelah dipanggil, kamu punya 5 menit untuk mengirim pembayaran.</p><p class="small">Waktu tunggu belum tersedia.</p>'),
       button(booking?"Pesan soket":"Gabung antrean","confirm-join")+button("Kembali","close-sheet","secondary")],
-    "check-location":["Verifikasi lokasi",card(detail("pin",state.destination,"Pastikan kamu sudah berada di stasiun ini."),"mint")+
-      '<p class="small">Demo ini memakai lokasi simulasi.</p>',
-      button("Cek lokasi sekarang","verify-location","","pin")+button("Kembali","close-sheet","secondary")],
     "location-settings":["Atur hasil lokasi",`<label for="location-mode">Respons lokasi simulasi</label><select id="location-mode" class="search"><option value="onsite">Di area stasiun</option>${Object.entries(locationIssues).map(([key,value])=>`<option value="${key}" ${key===state.locationMode?"selected":""}>${value[2]}</option>`).join("")}</select>`,button("Simpan","close-sheet")],
-    guide:["Cara mengantre",card(timeline([["current","Verifikasi lokasi di stasiun","Konfirmasi kehadiran dan bergabung."],["later","Tunggu soket yang cocok","Pantau posisi antrean."],["later","Lanjut saat dipanggil","Kirim pembayaran dalam 5 menit."]])),button("Mengerti","close-sheet")],
+    guide:["Cara mengantre",card(timeline([["current","Cek status perimeter di stasiun","Pastikan kamu berada di dalam area."],["later","Tunggu soket yang cocok","Pantau posisi antrean."],["later","Lanjut saat dipanggil","Kirim pembayaran dalam 5 menit."]])),button("Mengerti","close-sheet")],
     "demo-tools":["Simulasi",`<div class="demo-tools">${demoSelector()}<p class="fine">Pilih skenario untuk memulai contoh baru.</p>${demoOptions().join("")}${button("Buka pusat notifikasi","notices","secondary","bell")}${button("Mulai ulang demo","reset","secondary")}</div>`,button("Tutup","close-sheet","plain")],
     "notice-detail":["Detail notifikasi",noticeCard(state.noticeDetail?.data||noticeData("expired"),state.noticeDetail?.time||localTime())+`<p class="small">${state.noticeDetail?.site||state.site} · Nomor #${state.noticeDetail?.ticket||state.ticket}</p>`,button("Kembali","close-sheet","secondary")],
     "stop-charge":["Akhiri pengisian?",'<p>Pengisian berhenti setelah kamu mengonfirmasi. Ringkasan sesi akan menampilkan energi yang sudah disalurkan.</p>',button("Lanjut mengisi","close-sheet")+button("Akhiri sekarang","confirm-stop","danger")],
@@ -900,6 +978,16 @@ function refreshUrgency(){
   document.querySelectorAll("#reservation .warm,.count-panel").forEach(el=>(el.closest?.(".warm")||el).classList?.toggle("is-urgent",urgent));
 }
 function tick(){
+  if(state.presence){
+    if(state.presence.until<=now()){
+      state.presence=null;state.verified=false;
+      if(state.locationAttempt?.result==="inside")state.locationAttempt.result="expired";
+      if($("sheet").open&&sheetType==="join")$("sheet").close();
+      if(["station","onsite","join","outside","location-denied","location-weak"].includes(screen))keepView();
+    } else {
+      document.querySelectorAll("[data-presence-clock]").forEach(node=>node.textContent=formatClock(presenceLeft()));
+    }
+  }
   if(state.phase==="extend"){
     if(!extensionLeft()){handover("expired");return;}
     document.querySelectorAll("[data-extension-clock]").forEach(node=>node.textContent=formatClock(extensionLeft()));
@@ -1013,9 +1101,33 @@ function operate(action){
     case "all-notices":case "unread-notices":state.unreadOnly=action==="unread-notices";keepView();return;
     case "read-all":state.notices.forEach(item=>item.read=true);keepView();return;
     case "nearby":go("locations");return;
-    case "recheck-location":state.destination=state.site;openSheet("check-location");return;
-    case "check-location":openSheet("check-location");return;
+    case "recheck-location":state.destination=state.site;go("station");return;
     case "location-settings":openSheet("location-settings");return;
+    case "open-join":
+      if(!atStation(state.destination)){alertText("Cek lokasi dulu sebelum bergabung.");return;}
+      if(!isCompatible(state.destination)){alertText("Konektor motor tidak cocok dengan soket stasiun ini.");return;}
+      if(state.phase!=="none"&&!["expired","cancelled","complete"].includes(state.phase)&&!(state.phase==="failed"&&!state.deadline)){go(queueScreen());return;}
+      state.verified=true;go("join");openSheet("join");return;
+    case "check-location-now":{
+      if(!["station","onsite","join","outside","location-denied","location-weak"].includes(screen))go("station");
+      state.presence=null;state.verified=false;
+      if(state.locationMode!=="onsite"){
+        state.locationAttempt={station:state.destination,result:state.locationMode,at:now()};
+        keepView();return;
+      }
+      verifyPresence(state.destination);state.verified=true;
+      if(!isCompatible(state.destination)){keepView();alertText("Lokasi terverifikasi, tetapi konektor motor tidak cocok dengan soket stasiun ini.");return;}
+      if(state.phase==="waiting"&&state.site!==state.destination){
+        keepView();
+        alertText(targetAvailable()?"Lokasi terverifikasi. Lanjutkan pindah kapan saja.":"Soket tujuan penuh. Antrean lamamu masih aktif.");
+        return;
+      }
+      if(state.phase!=="none"&&!["expired","cancelled","complete"].includes(state.phase)&&!(state.phase==="failed"&&!state.deadline)){
+        keepView();alertText("Kamu masih punya antrean atau sesi aktif di "+state.site+".");return;
+      }
+      if(["outside","location-denied","location-weak"].includes(screen)){go("station");return;}
+      keepView();alertText("Lokasi terverifikasi. Kamu bisa bergabung dalam 60 detik.");return;
+    }
     case "home":case "station":case "onsite":case "locations":go(action);return;
     case "back":operate(backTargets[screen]||"home");return;
     case "return-permission":go(resolveBack(permissionBack));return;
@@ -1023,6 +1135,7 @@ function operate(action){
     case "notices":noticeBack=screen==="permission"?permissionBack:screen;go(action);return;
     case "permission":permissionBack=screen;go(action);return;
     case "queue":go(queueScreen());return;
+    case "switch":if(state.phase==="waiting"&&state.site!==state.destination)go("switch");return;
     case "close-sheet":$("sheet").close();return;
     case "leave":case "guide":case "help":case "report":case "voucher":case "connector":case "rent":case "demo-tools":case "stop-charge":openSheet(action);return;
     case "voucher-toggle":if(screen!=="payment")return;state.voucher=!state.voucher;$("sheet").close();keepView();return;
@@ -1030,21 +1143,10 @@ function operate(action){
     case "qbig-site":state.destination="QBIG Casan";go("station");return;
     case "my-station":state.destination=state.site;go("station");return;
     case "directions":window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(stations[state.destination].map),"_blank","noopener,noreferrer");return;
-    case "verify-location":
-      if(sheetType!=="check-location")return;
-      state.presence=null;state.verified=false;
-      if(state.locationMode!=="onsite"){go(state.locationMode);return;}
-      verifyPresence(state.destination);
-      if(stations[state.destination].connector!==state.connector){go("onsite");alertText("Konektor motor tidak cocok dengan soket stasiun ini.");return;}
-      if(state.phase==="waiting"&&state.site!==state.destination){
-        if(targetAvailable()){go("switch");return;}
-        go("onsite");alertText("Soket tujuan penuh. Antrean lamamu masih aktif.");return;
-      }
-      if(!["expired","none","complete","cancelled"].includes(state.phase)&&!(state.phase==="failed"&&!state.deadline)){go(queueScreen());alertText("Kamu sudah punya antrean atau sesi aktif.");return;}
-      state.verified=true;go("join");openSheet("join");return;
     case "confirm-join":
       if(!state.verified||screen!=="join")return;
       if(!atStation(state.destination)){state.verified=false;go("onsite");alertText("Verifikasi lokasi sudah habis. Cek lokasi lagi.");return;}
+      if(!isCompatible(state.destination)){alertText("Konektor motor tidak cocok dengan soket stasiun ini.");return;}
       if(["waiting","called","charging","pending","ready","fault","extend","handover"].includes(state.phase)||(state.phase==="failed"&&state.deadline)){go(queueScreen());return;}
       const openSocket=targetAvailable()?candidateSocket(state.destination):undefined;
       state.verified=false;state.presence=null;state.extensionUsed=false;state.extensionFailed=false;
@@ -1052,7 +1154,7 @@ function operate(action){
       state.paymentAmount=null;state.paid=false;state.connected=false;state.delivered=0;
       state.startedAt=null;state.paymentDeadline=null;state.phase="waiting";
       state.energy=2;state.mode="energy";state.voucher=false;state.lastChecked=null;
-      state.ticket++;state.site=state.destination;state.socket=openSocket||1;
+      state.ticket=nextTicket(state.destination);state.site=state.destination;state.socket=openSocket||1;
       if(openSocket){reserve();go("called");return;}
       stationQueue(state.site).push(riderKey);
       go("waiting");return;
@@ -1065,14 +1167,14 @@ function operate(action){
       if(state.phase!=="waiting"||state.site===state.destination)return;
       if(!targetAvailable()){go("waiting");alertText("Soket tujuan belum bisa dipesan. Antrean lamamu tetap aktif.");return;}
       if(!atStation(state.destination)){go("onsite");alertText("Verifikasi lokasi sudah habis. Cek lokasi lagi.");return;}
-      state.presence=null;
+      state.presence=null;state.verified=false;
       removeRider(state.site);
-      state.socket=candidateSocket(state.destination);state.site=state.destination;state.order++;state.ticket++;reserve();go("called");return;
+      state.socket=candidateSocket(state.destination);state.ticket=nextTicket(state.destination);state.site=state.destination;state.order++;reserve();go("called");return;
     case "sim-switch-failed":{
       if(screen!=="switch")return;
       const slot=candidateSocket(state.destination);
       if(slot)state.network[state.destination].sockets[slot]="busy";
-      state.presence=null;
+      state.presence=null;state.verified=false;
       go("waiting");alertText("Soket tujuan tidak tersedia. Antrean "+state.site+" tetap aktif.");return;}
     case "permission-toggle":
       state.permission=!state.permission;keepView();alertText(state.permission?"Pratinjau notifikasi aktif.":"Pratinjau notifikasi dinonaktifkan.");return;
@@ -1088,6 +1190,7 @@ function operate(action){
       state.socket=available;reserve();go("called");return;
     case "sim-expire-proof":
       if(state.presence)state.presence.until=now()-1;
+      if(state.locationAttempt?.result==="inside")state.locationAttempt.result="expired";
       state.verified=false;
       if($("sheet").open)$("sheet").close();
       keepView();
@@ -1152,19 +1255,22 @@ function operate(action){
         state.delivered=Math.min(state.energy,Math.max(0,(now()-state.startedAt)/45000));
         handover("ended");
       }return;
-    case "sim-waiter":
+    case "sim-waiter":{
       if(!["charging","extend"].includes(state.phase))return;
+      const riderTicket=nextTicket(state.site);
       stationQueue(state.site).push(nextId("rider"));
       if(state.phase==="extend")handover("queued");
-      else { $("sheet").close();keepView();alertText("Ada pengendara berikutnya menunggu."); }
+      else { $("sheet").close();keepView();alertText("Ada pengendara berikutnya menunggu · tiket #"+riderTicket+"."); }
       return;
+    }
     case "sim-other-waiter":{
       const other=Object.keys(stations).find(name=>name!==state.site);
       const slot=candidateSocket(other);
       if(slot)state.network[other].sockets[slot]="busy";
+      const riderTicket=nextTicket(other);
       stationQueue(other).push(nextId("rider"));
       if($("sheet").open)$("sheet").close();
-      keepView();alertText(other+" · "+queueCount(other)+" dalam antrean.");return;
+      keepView();alertText(other+" · "+queueCount(other)+" dalam antrean · tiket #"+riderTicket+".");return;
     }
     case "sim-extension-expire":
       if(state.phase!=="extend")return;
@@ -1205,11 +1311,10 @@ document.addEventListener("click",e=>{
 });
 $("sheet").addEventListener("change",event=>{
   if(event.target.id==="picker"&&event.target.value)operate("scene-"+event.target.value);
-  if(event.target.id==="location-mode"&&(event.target.value==="onsite"||Object.hasOwn(locationIssues,event.target.value))){state.locationMode=event.target.value;state.presence=null;state.verified=false;}
+  if(event.target.id==="location-mode"&&(event.target.value==="onsite"||Object.hasOwn(locationIssues,event.target.value))){state.locationMode=event.target.value;state.presence=null;state.verified=false;state.locationAttempt=null;keepView();}
 });
 $("sheet").addEventListener("close",()=>{
   if($("sheet").open)return;
-  if(sheetType==="join"){state.verified=false;state.presence=null;}
   sheetType=null;
   if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
 });
