@@ -8,6 +8,7 @@ Interactive, mobile-first prototype of CASAN's motorbike charging queue and on-s
 
 - Station discovery with per-station waiting counts and socket availability
 - Per-station last ticket, last-called number, and queue-open timestamp, including the next ticket forecast
+- Station detail with photo overlay (availability and distance), a prominent join card, device list, tariff and operating hours
 - Perimeter location status (inside or outside the station) with an inline location check
 - FIFO queue position, called turn, and a five-minute reservation
 - Simulated balance payment, pending/failed/retry states, and connector confirmation
