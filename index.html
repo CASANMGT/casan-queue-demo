@@ -504,6 +504,8 @@ function releaseSocket(name,number){
   if(next&&next!==riderKey){
     station.queue.shift();
     station.sockets[number]="assigned";
+    const called=Math.min(station.lastTicket||0,(station.lastCalled||0)+1);
+    if(called>(station.lastCalled||0)){station.lastCalled=called;station.lastCalledAt=now();}
   }else{
     station.sockets[number]="free";
   }
@@ -511,8 +513,8 @@ function releaseSocket(name,number){
 function initial() {
   return {
     network:{
-      "QBIG Casan":{queue:["qbig-1",riderKey],sockets:{1:"busy",2:"busy"},openedAt:Date.now()-25*60000,lastTicket:6,lastTicketAt:Date.now()-4*60000},
-      "Casan Cipete":{queue:[],sockets:{1:"free",2:"busy"},openedAt:Date.now()-40*60000,lastTicket:0,lastTicketAt:null}
+      "QBIG Casan":{queue:["qbig-1",riderKey],sockets:{1:"busy",2:"busy"},openedAt:Date.now()-25*60000,lastTicket:6,lastTicketAt:Date.now()-4*60000,lastCalled:4,lastCalledAt:Date.now()-9*60000},
+      "Casan Cipete":{queue:[],sockets:{1:"free",2:"busy"},openedAt:Date.now()-40*60000,lastTicket:0,lastTicketAt:null,lastCalled:0,lastCalledAt:null}
     },
     phase:"waiting",site:"QBIG Casan",destination:"QBIG Casan",ticket:6,socket:1,presence:null,locationAttempt:null,
     locationMode:"onsite",extensionDeadline:null,extensionUsed:false,extensionFailed:false,balance:50000,
@@ -554,6 +556,13 @@ const queueWindowText = name => {
   return meta.lastTicket
     ? `Tiket terakhir #${meta.lastTicket} · ${localTime(meta.lastTicketAt??meta.openedAt)} WIB`
     : `Antrean dibuka ${localTime(meta.openedAt)} WIB · belum ada tiket`;
+};
+const lastCalled = name => stationMeta(name).lastCalled||0;
+const calledText = name => {
+  const meta=stationMeta(name);
+  return meta.lastCalled
+    ? `Nomor terakhir dipanggil #${meta.lastCalled} · ${localTime(meta.lastCalledAt??meta.openedAt)} WIB`
+    : "Belum ada nomor dipanggil";
 };
 const nextTicket = name => {
   const meta=stationMeta(name);
@@ -601,7 +610,10 @@ function setPhase(phase, event=phase) {
 }
 function reserve(seconds=300) {
   removeRider(state.site);
-  state.network[state.site].sockets[state.socket]="held";
+  const meta=state.network[state.site];
+  meta.sockets[state.socket]="held";
+  meta.lastCalled=state.ticket;
+  meta.lastCalledAt=now();
   state.reservationId=nextId("reservation");state.attemptId=null;state.paymentAmount=null;state.pendingFault=false;
   state.deadline=now()+seconds*1000;state.reminder=false;
   setPhase("called");
@@ -631,6 +643,8 @@ function scenario(view) {
     state.network[state.site].queue=["cipete-1",riderKey];
     state.network[state.site].lastTicket=2;
     state.network[state.site].lastTicketAt=now()-8*60000;
+    state.network[state.site].lastCalled=0;
+    state.network[state.site].lastCalledAt=null;
     state.ticket=2;
     verifyPresence(state.destination);
   }
@@ -638,6 +652,8 @@ function scenario(view) {
   if(locationIssues[view]){state.phase="none";state.locationMode=view;state.locationAttempt={station:state.destination,result:view,at:now()};}
   if(["pending","expired","fault","failed","ready","charging","extend","handover","complete"].includes(view)) {
     stationQueue(state.site).length=0;
+    state.network[state.site].lastCalled=state.ticket;
+    state.network[state.site].lastCalledAt=now()-3*60000;
     if(["ready","charging","extend","handover","complete"].includes(view)){
       state.paid=true;state.paymentAmount=total();state.balance-=state.paymentAmount;
     }
@@ -700,7 +716,7 @@ function queueLabel(name){
 }
 function queueWindowCard(name){
   const meta=stationMeta(name);
-  return card(`<div class="spread"><h3 class="section">Antrean stasiun</h3>${badge("Dibuka","")}</div><div class="queue-meta"><div class="spread"><span class="small">Antrean dibuka</span><strong>${localTime(meta.openedAt)} WIB</strong></div><div class="spread"><span class="small">Tiket terakhir</span><strong>${meta.lastTicket?`#${meta.lastTicket} · ${localTime(meta.lastTicketAt??meta.openedAt)} WIB`:"Belum ada"}</strong></div></div>`);
+  return card(`<div class="spread"><h3 class="section">Antrean stasiun</h3>${badge("Dibuka","")}</div><div class="queue-meta"><div class="spread"><span class="small">Antrean dibuka</span><strong>${localTime(meta.openedAt)} WIB</strong></div><div class="spread"><span class="small">Tiket terakhir</span><strong>${meta.lastTicket?`#${meta.lastTicket} · ${localTime(meta.lastTicketAt??meta.openedAt)} WIB`:"Belum ada"}</strong></div><div class="spread"><span class="small">Nomor terakhir dipanggil</span><strong>${meta.lastCalled?`#${meta.lastCalled} · ${localTime(meta.lastCalledAt??meta.openedAt)} WIB`:"Belum ada"}</strong></div></div>`);
 }
 function locationCard(name){
   const attempt=state.locationAttempt?.station===name?state.locationAttempt:null;
@@ -744,7 +760,7 @@ function mainContent(){
     case "home":{
       const summaries={waiting:leader,called:"Giliranmu tiba",fault:"Menunggu soket pengganti",pending:"Pembayaran diperiksa",ready:state.pendingFault?"Menunggu soket pengganti":"Sambungkan motor untuk mulai",charging:"Pengisian sedang berjalan",extend:"Perpanjang pengisian",handover:"Waktunya kosongkan soket",expired:"Giliranmu berakhir",failed:"Pembayaran gagal",complete:"Pengisian selesai"};
       const active=summaries[state.phase];
-      const top = active ? card(`<div class="spread"><div class="row"><span class="glyph">${icon(state.phase==="charging"?"bolt":state.phase==="called"?"clock":"people")}</span><div>${badge(state.phase==="waiting"?"Antrean aktif":"Status sesi")}<p class="small" style="margin-top:4px">${state.site}</p></div></div><span class="ticket">#${state.ticket}</span></div><h2 class="title" style="margin:8px 0">${active}</h2>${state.phase==="waiting"?`<p class="small">Kami kabari saat soket siap untukmu.</p><p class="fine queue-window">${icon("clock")} ${queueWindowText(state.site)}</p>`:state.phase==="extend"?`<p class="small">Sisa waktu <strong data-extension-clock>${formatClock(extensionLeft())}</strong></p>`:""}${state.phase==="called" ? `<p class="small">Sisa waktu <strong data-clock>${timeLeft()}</strong></p>`:""}${button(state.phase==="waiting"?"Lihat antrean":state.phase==="charging"?"Pantau pengisian":state.phase==="extend"?"Lihat perpanjangan":"Lihat status","queue","block","arrow")}`,"home-ticket mint stack") : "";
+      const top = active ? card(`<div class="spread"><div class="row"><span class="glyph">${icon(state.phase==="charging"?"bolt":state.phase==="called"?"clock":"people")}</span><div>${badge(state.phase==="waiting"?"Antrean aktif":"Status sesi")}<p class="small" style="margin-top:4px">${state.site}</p></div></div><span class="ticket">#${state.ticket}</span></div><h2 class="title" style="margin:8px 0">${active}</h2>${state.phase==="waiting"?`<p class="small">Kami kabari saat soket siap untukmu.</p><p class="fine queue-window">${icon("bell")} ${calledText(state.site)}</p>`:state.phase==="extend"?`<p class="small">Sisa waktu <strong data-extension-clock>${formatClock(extensionLeft())}</strong></p>`:""}${state.phase==="called" ? `<p class="small">Sisa waktu <strong data-clock>${timeLeft()}</strong></p>`:""}${button(state.phase==="waiting"?"Lihat antrean":state.phase==="charging"?"Pantau pengisian":state.phase==="extend"?"Lihat perpanjangan":"Lihat status","queue","block","arrow")}`,"home-ticket mint stack") : "";
       return [title("Mau ngecas di mana?"),searchBox,top,`<div class="spread"><h3 class="section">Stasiun pengisian</h3>${button("Lihat semua","locations","plain")}</div>`,stationRows(),`<div class="grid3">${button("Check-in","nearby","secondary shortcut","pin")}${button("Sewa motor","rent","secondary shortcut","bike")}${button("Bantuan","help","secondary shortcut","headset")}</div>`,`<article class="promo">${photo("promo-img")}<div><strong>Charging dekat.<br>Perjalanan lancar.</strong><p class="fine">Cari soket yang cocok dengan motormu.</p></div></article>`].join("");
     }
     case "locations":return title("Cari stasiun","Bandingkan soket yang tersedia dan jumlah pengendara yang menunggu.")+searchBox+stationRows();
@@ -772,7 +788,7 @@ function mainContent(){
         '<details class="card"><summary>Tarif & informasi biaya <span>+</span></summary><p class="small">Contoh demo: Rp2.466/kWh + Rp500 per sesi. Rincian ditampilkan sebelum pembayaran.</p></details>';
     }
     case "waiting":
-      return stationLink()+card(`<div class="stack">${badge("Antrean aktif")}<div><p class="small">Posisi antrean</p><div class="big">${aheadAt(state.site)+1}</div><h2 class="section">${leader}</h2></div><div class="spread ticket-divider"><p class="small">Nomor antreanmu</p><strong class="ticket">#${state.ticket}</strong></div><p class="fine queue-window">${icon("clock")} ${queueWindowText(state.site)}</p></div>`,"mint queue-hero")+
+      return stationLink()+card(`<div class="stack">${badge("Antrean aktif")}<div><p class="small">Posisi antrean</p><div class="big">${aheadAt(state.site)+1}</div><h2 class="section">${leader}</h2></div><div class="spread ticket-divider"><p class="small">Nomor antreanmu</p><strong class="ticket">#${state.ticket}</strong></div><p class="fine queue-window">${icon("bell")} ${calledText(state.site)}</p></div>`,"mint queue-hero")+
         card(detail("clock","Waktu tunggu belum tersedia","Pantau posisimu sambil menunggu soket yang cocok."))+
         card(timeline([["done","Sudah bergabung","Antreanmu tercatat."],["current","Menunggu giliran","Tetap di sekitar stasiun."],["later","Atur sesi & mulai","Kirim pembayaran dalam 5 menit setelah dipanggil."]]))+
         card(`<div class="go-to-row">${detail("bell",state.permission?"Pratinjau notifikasi aktif":"Notifikasi giliran",state.permission?"Tetap di sekitar stasiun.":"Pantau juga statusmu di sini.")}${button("Atur","permission","plain mini")}</div>`);
@@ -949,6 +965,7 @@ function openSheet(type){
     join:[booking?"Pesan soket?":"Gabung antrean?",
       card(detail("check","Lokasi stasiun terverifikasi",state.destination+" · "+state.connector+" · berlaku s.d. "+(state.presence?localTime(state.presence.until):"—")+" WIB"),"mint")+
       `<p class="fine queue-window">${icon("clock")} ${queueWindowText(state.destination)}</p>`+
+      `<p class="fine queue-window">${icon("bell")} ${calledText(state.destination)}</p>`+
       (booking
         ? card(detail("plug",portLabel(state.destination,candidateSocket(state.destination)),`Soket tersedia sekarang. Tiket barumu #${lastTicket(state.destination)+1}.`))+'<p>Setelah memesan, kamu punya 5 menit untuk mengirim pembayaran.</p>'
         : card(`<div class="spread"><div><p class="small">Posisi setelah bergabung</p><strong class="ticket">${queueCount(state.destination)+1}</strong></div><div><p class="small">Di depanmu</p><strong class="ticket">${queueCount(state.destination)} orang</strong></div></div><p class="fine">Tiket barumu #${lastTicket(state.destination)+1}.</p>`)+'<p>Setelah dipanggil, kamu punya 5 menit untuk mengirim pembayaran.</p><p class="small">Waktu tunggu belum tersedia.</p>'),
@@ -1180,6 +1197,9 @@ function operate(action){
       state.permission=!state.permission;keepView();alertText(state.permission?"Pratinjau notifikasi aktif.":"Pratinjau notifikasi dinonaktifkan.");return;
     case "sim-advance":
       if(state.phase!=="waiting"||!aheadAt(state.site))return;
+      const advanced=state.network[state.site];
+      const calledNext=Math.min(advanced.lastTicket||0,(advanced.lastCalled||0)+1);
+      if(calledNext>(advanced.lastCalled||0)){advanced.lastCalled=calledNext;advanced.lastCalledAt=now();}
       stationQueue(state.site).shift();if(!aheadAt(state.site))addNotice("next");
       if($("sheet").open)$("sheet").close();
       keepView();return;
