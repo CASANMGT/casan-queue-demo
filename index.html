@@ -342,6 +342,29 @@ button.hero-chip:hover{background:#0d2c25e6}
 .station-action .btn.block{width:100%;min-height:52px;font-size:1rem}
 .action-help{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .action-help .btn{min-height:40px;font-size:.8125rem}
+.ring-panel{display:grid;justify-items:center;gap:8px;text-align:center}
+.ring-shell{position:relative;width:132px;height:132px;max-width:100%}
+.ring{width:132px;height:132px;max-width:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:10}
+.ring-track{stroke:#ecd9ac}
+.ring-value{stroke:#9a6200;stroke-linecap:round;transition:stroke-dashoffset .3s linear}
+.is-urgent .ring-value{stroke:#b42318}
+.ring-center{position:absolute;inset:0;display:grid;place-content:center;gap:2px;pointer-events:none}
+.ring-center strong{font-size:2rem;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.04em;color:#845100}
+.is-urgent .ring-center strong{color:#8d3a16}
+.ring-center span{font-size:.75rem;color:var(--sub);font-weight:700}
+.radius-visual{position:relative;height:118px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:linear-gradient(90deg,transparent 31%,#ffffff9e 32%,transparent 33%,transparent 66%,#ffffff9e 67%,transparent 68%),linear-gradient(transparent 42%,#ffffff9e 43%,transparent 44%,transparent 70%,#ffffff9e 71%,transparent 72%),#e8f5f1}
+.radius-ring{position:absolute;left:50%;top:50%;width:150px;height:150px;transform:translate(-50%,-50%);border:2px dashed #57b7a6;border-radius:50%;background:#4db6ac14}
+.radius-visual.outside .radius-ring{border-color:#d9a441;background:#f4c85314}
+.radius-visual.unknown .radius-ring{border-color:#b9cdc8;background:#eef2f1}
+.radius-point{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;gap:2px;z-index:1}
+.radius-dot{width:13px;height:13px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 5px #0d2c252b}
+.station-dot{background:var(--brand)}
+.you-dot{background:#123f33}
+.radius-visual.outside .you-dot{background:#b7791f}
+.radius-visual.unknown .you-dot{background:#8aa39d}
+.point-label{font-size:10px;font-weight:800;line-height:1;color:#24483f;background:#ffffffd9;border-radius:999px;padding:2px 5px;white-space:nowrap}
+.radius-caption{position:absolute;left:8px;bottom:7px;background:#ffffffd9;border-radius:999px;padding:3px 7px;font-size:11px;font-weight:800;color:#24483f;font-variant-numeric:tabular-nums}
 .section-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .section-head .fine{font-variant-numeric:tabular-nums}
 .device-list{padding:0;overflow:hidden}
@@ -420,6 +443,10 @@ dialog[open]{scroll-padding:12px}
  .checkout-footer .small{font-size:.75rem}
  .actions .btn{flex-wrap:wrap}
  .hero-distance{display:none}
+ .ring-shell,.ring{width:108px;height:108px}
+ .ring-center strong{font-size:1.55rem}
+ .radius-visual{height:104px}
+ .radius-ring{width:118px;height:118px}
  .info-row,.tariff-row{flex-wrap:wrap;row-gap:4px}
  .info-row strong,.tariff-row strong{width:100%;text-align:left}
  .title{font-size:1.5rem}
@@ -484,7 +511,7 @@ const photo = cls => artwork.startsWith("data:") ? `<img alt="" class="${cls}" s
 const station = () => `<div class="row">${photo("thumb")}<div><strong>${state.site}</strong><p class="fine">${stationAddress(state.site)}</p></div></div>`;
 const socket = () => {
   const status = ({fault:"Gangguan terverifikasi",expired:"Reservasi berakhir",complete:"Sesi selesai",charging:"Pengisian aktif"})[state.phase]||"Dipesan untukmu";
-  return card(`<div class="row"><span class="glyph">${icon("plug")}</span><div><strong>${portLabel(state.site,state.socket)}</strong><p class="fine">${state.connector} · Sesuai motormu</p>${badge(status,state.phase==="fault"?"warn":"")}</div></div>`,"socket-panel");
+  return card(`<div class="row"><span class="glyph">${icon("plug")}</span><div><strong>${portLabel(state.site,state.socket)}</strong><p class="fine">${state.connector} · Sesuai motormu · Device ID ${stations[state.site].port}</p>${badge(status,state.phase==="fault"?"warn":"")}</div></div>`,"socket-panel");
 };
 const feature = (heading,copy,symbol,tone="") => `<div class="state-heading center"><span class="glyph ${tone}">${icon(symbol)}</span>${title(heading,copy)}</div>`;
 const stationLink = () => `<div class="station-heading">${station()}${button("Lihat stasiun","my-station","plain mini")}</div>`;
@@ -500,8 +527,8 @@ const scenes = [
 const sceneList = scenes.flatMap(([, items]) => items);
 let state, screen, noticeBack, permissionBack, clockShift, toastTimer, lastFocus, sheetType;
 const stations = {
-  "QBIG Casan": {address:"Jl. BSD Raya Utama, Tangerang", map:"QBIG BSD City", port:45, connector:"M23", radius:120, distance:"2,4 km", power:"3,5 kW"},
-  "Casan Cipete": {address:"Cipete Dalam 6, Jakarta Selatan", map:"Casan Cipete Dalam 6", port:21, connector:"M23", radius:90, distance:"6,8 km", power:"3,5 kW"}
+  "QBIG Casan": {address:"Jl. BSD Raya Utama, Tangerang", map:"QBIG BSD City", port:45, type:"POSO", connector:"M23", radius:120, distance:"2,4 km", power:"3,5 kW"},
+  "Casan Cipete": {address:"Cipete Dalam 6, Jakarta Selatan", map:"Casan Cipete Dalam 6", port:21, type:"ROSO", connector:"M23", radius:90, distance:"6,8 km", power:"3,5 kW"}
 };
 const stationAddress = name => stations[name].address;
 const portLabel = (name, number) => "Charger " + stations[name].port + " · Soket " + number;
@@ -536,7 +563,7 @@ const simulatableSocket = () => candidateSocket(state.site) ??
   [1,2].find(number=>state.network[state.site].sockets[number]==="busy");
 const replacementSocket = () => [1,2].find(number=>number!==state.socket &&
   ["free","busy"].includes(state.network[state.site].sockets[number]));
-const targetAvailable = () => availableAt(state.destination)&&queueCount(state.destination)===0;
+const targetAvailable = () => queueEnabled(state.destination)&&availableAt(state.destination)&&queueCount(state.destination)===0;
 function removeRider(name){
   const line=stationQueue(name);
   const index=line.indexOf(riderKey);
@@ -558,8 +585,8 @@ function releaseSocket(name,number){
 function initial() {
   return {
     network:{
-      "QBIG Casan":{queue:["qbig-1",riderKey],sockets:{1:"busy",2:"busy"},openedAt:Date.now()-25*60000,lastTicket:6,lastTicketAt:Date.now()-4*60000,lastCalled:4,lastCalledAt:Date.now()-9*60000},
-      "Casan Cipete":{queue:[],sockets:{1:"free",2:"busy"},openedAt:Date.now()-40*60000,lastTicket:0,lastTicketAt:null,lastCalled:0,lastCalledAt:null}
+      "QBIG Casan":{queue:["qbig-1",riderKey],sockets:{1:"busy",2:"busy"},openedAt:Date.now()-25*60000,lastTicket:6,lastTicketAt:Date.now()-4*60000,lastCalled:4,lastCalledAt:Date.now()-9*60000,queueEnabled:true},
+      "Casan Cipete":{queue:[],sockets:{1:"free",2:"busy"},openedAt:Date.now()-40*60000,lastTicket:0,lastTicketAt:null,lastCalled:0,lastCalledAt:null,queueEnabled:true}
     },
     phase:"waiting",site:"QBIG Casan",destination:"QBIG Casan",ticket:6,socket:1,presence:null,locationAttempt:null,
     locationMode:"onsite",extensionDeadline:null,extensionUsed:false,extensionFailed:false,balance:50000,
@@ -602,6 +629,7 @@ const queueWindowText = name => {
     ? `Tiket terakhir #${meta.lastTicket} · ${localTime(meta.lastTicketAt??meta.openedAt)} WIB`
     : `Antrean dibuka ${localTime(meta.openedAt)} WIB · belum ada tiket`;
 };
+const queueEnabled = name => stationMeta(name).queueEnabled!==false;
 const lastCalled = name => stationMeta(name).lastCalled||0;
 const calledText = name => {
   const meta=stationMeta(name);
@@ -762,7 +790,7 @@ function queueLabel(name){
 }
 function queueWindowCard(name){
   const meta=stationMeta(name);
-  return card(`<div class="spread"><h3 class="section">Antrean stasiun</h3>${badge("Dibuka","")}</div><div class="queue-meta"><div class="spread"><span class="small">Antrean dibuka</span><strong>${localTime(meta.openedAt)} WIB</strong></div><div class="spread"><span class="small">Tiket terakhir</span><strong>${meta.lastTicket?`#${meta.lastTicket} · ${localTime(meta.lastTicketAt??meta.openedAt)} WIB`:"Belum ada"}</strong></div><div class="spread"><span class="small">Nomor terakhir dipanggil</span><strong>${meta.lastCalled?`#${meta.lastCalled} · ${localTime(meta.lastCalledAt??meta.openedAt)} WIB`:"Belum ada"}</strong></div></div>`);
+  return card(`<div class="spread"><h3 class="section">Antrean stasiun</h3>${badge(queueEnabled(name)?"Dibuka":"Ditutup",queueEnabled(name)?"":"warn")}</div><div class="queue-meta"><div class="spread"><span class="small">Antrean dibuka</span><strong>${localTime(meta.openedAt)} WIB</strong></div><div class="spread"><span class="small">Tiket terakhir</span><strong>${meta.lastTicket?`#${meta.lastTicket} · ${localTime(meta.lastTicketAt??meta.openedAt)} WIB`:"Belum ada"}</strong></div><div class="spread"><span class="small">Nomor terakhir dipanggil</span><strong>${meta.lastCalled?`#${meta.lastCalled} · ${localTime(meta.lastCalledAt??meta.openedAt)} WIB`:"Belum ada"}</strong></div></div>`);
 }
 function locationState(name){
   const attempt=state.locationAttempt?.station===name?state.locationAttempt:null;
@@ -782,12 +810,20 @@ function locationState(name){
   }
   return {attempt,inside,radius,label,tone,copy,detail};
 }
+function radiusVisual(name){
+  const s=locationState(name);
+  const mode=s.inside?"inside":s.attempt?.result==="outside"?"outside":"unknown";
+  const youPos=s.inside?"left:63%;top:38%":"left:80%;top:74%";
+  const caption=s.inside?`±40 m / ${s.radius} m`:mode==="outside"?`${s.radius+60} m / ${s.radius} m`:`Belum dicek / ${s.radius} m`;
+  const youPoint=mode==="unknown"?"":`<span class="radius-point" style="${youPos}"><span class="radius-dot you-dot"></span><span class="point-label">Anda</span></span>`;
+  return `<div class="radius-visual ${mode}" aria-hidden="true"><span class="radius-ring"></span><span class="radius-point" style="left:50%;top:50%"><span class="radius-dot station-dot"></span><span class="point-label">Stasiun</span></span>${youPoint}<span class="radius-caption">${caption}</span></div>`;
+}
 function locationCard(name){
   const s=locationState(name);
   const action=s.inside?button("Cek ulang lokasi","check-location-now","secondary","pin"):button(s.attempt?"Cek lokasi lagi":"Cek lokasi sekarang","check-location-now","","pin");
   const demoAction=s.attempt&&!s.inside?button("Ubah hasil lokasi","location-settings","plain"):"";
   const style=s.inside?"location-card mint":s.tone==="danger"?"location-card rose":s.tone==="warn"?"location-card warm":"location-card";
-  return card(`<div class="row location-head"><span class="glyph">${icon("pin")}</span><div><strong>Lokasi stasiun</strong><p class="fine">Perimeter ±${s.radius} m · simulasi</p></div></div><p class="small">${s.copy}</p><div class="location-status"><span class="small">Status perimeter</span>${badge(s.label,s.tone)}</div><p class="fine location-detail">${s.detail}</p><div class="location-actions">${action}${demoAction}</div>`,style);
+  return card(`<div class="row location-head"><span class="glyph">${icon("pin")}</span><div><strong>Lokasi stasiun</strong><p class="fine">Perimeter ±${s.radius} m · simulasi</p></div></div><p class="small">${s.copy}</p>${radiusVisual(name)}<div class="location-status"><span class="small">Status perimeter</span>${badge(s.label,s.tone)}</div><p class="fine location-detail">${s.detail}</p><div class="location-actions">${action}${demoAction}</div>`,style);
 }
 function stationHero(name){
   const free=[1,2].filter(number=>socketState(name,number)[0]==="Tersedia").length;
@@ -805,13 +841,17 @@ function stationActionCard(name){
   const mine=state.site===name&&(state.phase==="waiting"||holdsSocket());
   const active=state.phase!=="none"&&!["expired","cancelled","complete"].includes(state.phase)&&!(state.phase==="failed"&&!state.deadline);
   const elsewhere=active&&!mine;
+  const enabled=queueEnabled(name);
   const showLocation=!mine&&(!active||(elsewhere&&state.phase==="waiting"));
   let cta="",note="";
   if(mine){
     cta=button("Lihat antrean/status","queue","block","arrow");
   } else if(elsewhere){
     if(state.phase==="waiting"){
-      if(!targetAvailable()){
+      if(!enabled){
+        cta=button("Lihat status sesi","queue","block","arrow");
+        note="Antrean tujuan ditutup. Antrean di "+state.site+" tetap aktif.";
+      } else if(!targetAvailable()){
         cta=button("Lihat status sesi","queue","block","arrow");
         note="Soket tujuan penuh. Antrean di "+state.site+" tetap aktif.";
       } else if(loc.inside){
@@ -825,6 +865,9 @@ function stationActionCard(name){
       cta=button("Lihat status sesi","queue","block","arrow");
       note="Sesi aktif di "+state.site+". Selesaikan sebelum bergabung di sini.";
     }
+  } else if(!enabled){
+    cta=button("Antrean ditutup sementara","queue-closed","secondary block","clock");
+    note="Kamu tetap bisa melihat soket. Gabung antrean dibuka lagi oleh petugas stasiun.";
   } else if(loc.inside&&compatible){
     const booking=targetAvailable();
     cta=button(booking?"Pesan Soket":"Gabung Antrean","open-join","block",booking?"plug":"personPlus");
@@ -835,17 +878,17 @@ function stationActionCard(name){
     cta=button(loc.label==="Perlu cek ulang"?"Cek lokasi lagi":"Cek lokasi sekarang","check-location-now","block","pin");
   }
   const demo=loc.attempt&&!loc.inside?button("Ubah hasil lokasi","location-settings","plain"):"";
-  return card(`<div class="action-head"><div class="action-badges">${badge(free?`${free} soket tersedia`:"Stasiun penuh",free?"":"warn")}${free&&queueHere?badge("Antrean diprioritaskan","warn"):""}${compatible?"":badge("Konektor berbeda","warn")}</div>${queueLabel(name)}</div>
+  return card(`<div class="action-head"><div class="action-badges">${badge(free?`${free} soket tersedia`:"Stasiun penuh",free?"":"warn")}${enabled?"":badge("Antrean ditutup","warn")}${free&&queueHere?badge("Antrean diprioritaskan","warn"):""}${compatible?"":badge("Konektor berbeda","warn")}</div>${queueLabel(name)}</div>
   <p class="fine queue-window">${icon("clock")} ${queueWindowText(name)}</p>
   <p class="fine queue-window">${icon("bell")} ${calledText(name)}</p>
   ${mine?`<p class="fine queue-window">${icon("people")} Nomor antreanmu #${state.ticket}${state.phase==="waiting"?` · ${aheadAt(name)?aheadAt(name)+" orang di depanmu":"Kamu berikutnya"}`:""}</p>`:""}
-  ${showLocation?`<div class="location-summary"><div class="spread"><span class="small">Status perimeter</span>${badge(loc.label,loc.tone)}</div><p class="fine">${loc.detail}</p></div>`:""}
+  ${showLocation?`<div class="location-summary">${radiusVisual(name)}<div class="spread"><span class="small">Status perimeter</span>${badge(loc.label,loc.tone)}</div><p class="fine">${loc.detail}</p></div>`:""}
   <div class="cta">${cta}${note?`<p class="fine">${note}</p>`:""}<div class="action-help">${button("Cara mengantre","guide","plain")}${demo}</div></div>`,"station-action");
 }
 function deviceList(name){
   return `<div class="card device-list">${[1,2].map(n=>{
     const [label,tone]=socketState(name,n);
-    return `<div class="device-row"><span class="device-icon">${icon("plug")}</span><div class="device-main"><strong>${portLabel(name,n)}</strong><p class="fine">${stations[name].connector} · Maks ${stations[name].power}</p></div><div class="device-side">${badge(label,tone)}<span class="fast-badge">Fast</span></div></div>`;
+    return `<div class="device-row"><span class="device-icon">${icon("plug")}</span><div class="device-main"><strong>ID ${stations[name].port} · Soket ${n}</strong><p class="fine">${stations[name].type} · ${stations[name].connector} · Maks ${stations[name].power}</p></div><div class="device-side">${badge(label,tone)}<span class="fast-badge">Fast</span></div></div>`;
   }).join("")}</div>`;
 }
 function infoSections(name){
@@ -857,11 +900,12 @@ function stationRows(){
   const rows=[["QBIG Casan","qbig-site"],["Casan Cipete","other-site"]].map(([name,action])=>{
     const owned=state.site===name&&holdsSocket();
     const free=[1,2].filter(number=>socketState(name,number)[0]==="Tersedia").length;
-    const available=owned?socketState(name,state.socket)[0]:free?`${free} soket tersedia`:"Soket penuh";
+    const available=owned?socketState(name,state.socket)[0]:free?`${free}/2 tersedia`:"Stasiun penuh";
     const availableTone=owned?socketState(name,state.socket)[1]:free&&isCompatible(name)?"":"warn";
     const compatibility=isCompatible(name)?"":badge("Konektor berbeda","warn");
     const priority=free&&queueCount(name)?badge("Antrean diprioritaskan","warn"):"";
-    return `<article class="card station-result" data-name="${name.toLowerCase()}" data-search="${(name+" "+stationAddress(name)).toLowerCase()}"><div class="spread"><div class="row">${photo("thumb station-thumbnail")}<div><h3 class="section">${name}</h3><p class="fine station-subline">${stationAddress(name)}</p></div></div><button class="btn plain mini" data-do="${action}" aria-label="Lihat ${name}">${icon("arrow")}</button></div><div class="station-flags">${badge(available,availableTone)}${compatibility}${priority}${queueLabel(name)}</div><p class="fine queue-window">${icon("clock")} ${queueWindowText(name)}</p></article>`;
+    const closed=queueEnabled(name)?"":badge("Antrean ditutup","warn");
+    return `<article class="card station-result" data-name="${name.toLowerCase()}" data-search="${(name+" "+stationAddress(name)).toLowerCase()}"><div class="spread"><div class="row">${photo("thumb station-thumbnail")}<div><h3 class="section">${name}</h3><p class="fine station-subline">${stationAddress(name)}</p></div></div><button class="btn plain mini" data-do="${action}" aria-label="Lihat ${name}">${icon("arrow")}</button></div><div class="station-flags">${badge(available,availableTone)}${compatibility}${priority}${closed}${queueLabel(name)}<span class="fast-badge">Fast</span></div><p class="fine queue-window">${icon("pin")} ${stations[name].distance} dari kamu · Rp2.466/kWh · ${stations[name].power}</p><p class="fine queue-window">${icon("clock")} ${queueWindowText(name)}</p></article>`;
   });
   return '<div class="compact-list station-directory">'+rows.join("")+"</div>";
 }
@@ -874,9 +918,9 @@ function mainContent(){
       const summaries={waiting:leader,called:"Giliranmu tiba",fault:"Menunggu soket pengganti",pending:"Pembayaran diperiksa",ready:state.pendingFault?"Menunggu soket pengganti":"Sambungkan motor untuk mulai",charging:"Pengisian sedang berjalan",extend:"Perpanjang pengisian",handover:"Waktunya kosongkan soket",expired:"Giliranmu berakhir",failed:"Pembayaran gagal",complete:"Pengisian selesai"};
       const active=summaries[state.phase];
       const top = active ? card(`<div class="spread"><div class="row"><span class="glyph">${icon(state.phase==="charging"?"bolt":state.phase==="called"?"clock":"people")}</span><div>${badge(state.phase==="waiting"?"Antrean aktif":"Status sesi")}<p class="small" style="margin-top:4px">${state.site}</p></div></div><span class="ticket">#${state.ticket}</span></div><h2 class="title" style="margin:8px 0">${active}</h2>${state.phase==="waiting"?`<p class="small">Kami kabari saat soket siap untukmu.</p><p class="fine queue-window">${icon("bell")} ${calledText(state.site)}</p>`:state.phase==="extend"?`<p class="small">Sisa waktu <strong data-extension-clock>${formatClock(extensionLeft())}</strong></p>`:""}${state.phase==="called" ? `<p class="small">Sisa waktu <strong data-clock>${timeLeft()}</strong></p>`:""}${button(state.phase==="waiting"?"Lihat antrean":state.phase==="charging"?"Pantau pengisian":state.phase==="extend"?"Lihat perpanjangan":"Lihat status","queue","block","arrow")}`,"home-ticket mint stack") : "";
-      return [title("Mau ngecas di mana?"),searchBox,top,`<div class="spread"><h3 class="section">Stasiun pengisian</h3>${button("Lihat semua","locations","plain")}</div>`,stationRows(),`<div class="grid3">${button("Check-in","nearby","secondary shortcut","pin")}${button("Sewa motor","rent","secondary shortcut","bike")}${button("Bantuan","help","secondary shortcut","headset")}</div>`,`<article class="promo">${photo("promo-img")}<div><strong>Charging dekat.<br>Perjalanan lancar.</strong><p class="fine">Cari soket yang cocok dengan motormu.</p></div></article>`].join("");
+      return [title("Mau ngecas di mana?"),searchBox,top,`<div class="spread"><h3 class="section">Stasiun terdekat</h3>${button("Lihat semua","locations","plain")}</div>`,stationRows(),`<div class="grid3">${button("Check-in","nearby","secondary shortcut","pin")}${button("Sewa motor","rent","secondary shortcut","bike")}${button("Bantuan","help","secondary shortcut","headset")}</div>`,`<article class="promo">${photo("promo-img")}<div><strong>Charging dekat.<br>Perjalanan lancar.</strong><p class="fine">Cari soket yang cocok dengan motormu.</p></div></article>`].join("");
     }
-    case "locations":return title("Cari stasiun","Bandingkan soket yang tersedia dan jumlah pengendara yang menunggu.")+searchBox+stationRows();
+    case "locations":return title("Cari stasiun","Bandingkan jarak, soket yang tersedia, tarif, dan jumlah pengendara yang menunggu.")+searchBox+stationRows();
     case "station":case "onsite":case "join":
       return stationHero(state.destination)+stationHead(state.destination)+stationActionCard(state.destination)+
         card(`<div class="go-to-row">${detail("bike","Motor & konektor","Motor saya · "+state.connector)}${button("Cek","connector","plain mini")}</div>`)+
@@ -886,9 +930,9 @@ function mainContent(){
       return stationLink()+card(`<div class="stack">${badge("Antrean aktif")}<div><p class="small">Posisi antrean</p><div class="big">${aheadAt(state.site)+1}</div><h2 class="section">${leader}</h2></div><div class="spread ticket-divider"><p class="small">Nomor antreanmu</p><strong class="ticket">#${state.ticket}</strong></div><p class="fine queue-window">${icon("bell")} ${calledText(state.site)}</p></div>`,"mint queue-hero")+
         card(detail("clock","Waktu tunggu belum tersedia","Pantau posisimu sambil menunggu soket yang cocok."))+
         card(timeline([["done","Sudah bergabung","Antreanmu tercatat."],["current","Menunggu giliran","Tetap di sekitar stasiun."],["later","Atur sesi & mulai","Kirim pembayaran dalam 5 menit setelah dipanggil."]]))+
-        card(`<div class="go-to-row">${detail("bell",state.permission?"Pratinjau notifikasi aktif":"Notifikasi giliran",state.permission?"Tetap di sekitar stasiun.":"Pantau juga statusmu di sini.")}${button("Atur","permission","plain mini")}</div>`);
+        card(`<div class="go-to-row">${detail("bell",state.permission?"Notifikasi antrean aktif":"Notifikasi antrean belum aktif",state.permission?"Kami kabari saat giliran tiba. Di demo ini, notifikasi hanya pratinjau di browser.":"Aktifkan pratinjau giliran. Status tetap bisa dipantau di sini.")}${button("Atur","permission","plain mini")}</div>`,state.permission?"mint":"");
     case "called":
-      return stationLink()+`<div class="state-heading">${badge("Giliranmu tiba")}${title("Soket siap untukmu","Pilih energi dan kirim pembayaran untuk melanjutkan.")}</div>`+socket()+card(`<div class="count-panel"><p><strong>${icon("clock")} Selesaikan dalam</strong></p><div class="big" data-clock>${timeLeft()}</div><div class="progress" aria-hidden="true"><span id="progress" style="width:${remaining()/3}%"></span></div><p class="small">Kirim pembayaran sebelum ${localTime(state.deadline)} WIB. Soket tetap dipesan saat pembayaran sedang diperiksa.</p></div>`,"warm")+
+      return stationLink()+`<div class="state-heading">${badge("Giliranmu tiba")}${title("Soket siap untukmu","Pilih energi dan kirim pembayaran untuk melanjutkan.")}</div>`+socket()+card(`<div class="count-panel ring-panel"><p><strong>${icon("clock")} Selesaikan dalam</strong></p><div class="ring-shell"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="52"></circle><circle class="ring-value" data-ring="called" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="${(326.7*(1-Math.min(1,remaining()/300))).toFixed(1)}"></circle></svg><div class="ring-center"><strong data-clock>${timeLeft()}</strong><span>Sisa waktu</span></div></div><p class="small"><strong>Bayar sebelum ${localTime(state.deadline)} WIB.</strong> Soket tetap dipesan saat pembayaran sedang diperiksa.</p></div>`,"warm")+
         card(timeline([["current","Pilih energi pengisian","Tentukan kebutuhanmu."],["later","Konfirmasi pembayaran","Cek total sebelum membayar."],["later","Sambungkan motor","Mulai pengisian setelah pembayaran terverifikasi."]]));
     case "payment":
       return station()+socket()+
@@ -916,7 +960,7 @@ function mainContent(){
       return station()+badge("Pengisian aktif")+title("Motormu sedang mengisi daya")+socket()+card(`<p class="small">Energi disalurkan</p><p class="big" id="energy-live">${energyText(state.priorEnergy+state.delivered)} kWh</p><p class="small">Target ${state.energy+(state.baseEnergy||0)} kWh</p>`,"mint");
     case "extend":
       return station()+title("Ingin lanjut mengisi?","Soket ini ditahan maksimal 2 menit sejak pengisian selesai.")+card(detail("plug",portLabel(state.site,state.socket),"Motor tetap tersambung."))+
-        card(`<div class="count-panel"><p class="small">Waktu untuk konfirmasi</p><strong class="big" data-extension-clock>${formatClock(extensionLeft())}</strong><p class="small">Jika waktunya habis, kosongkan soket.</p></div>`,"warm extension-timer")+
+        card(`<div class="count-panel ring-panel"><p class="small">Waktu untuk konfirmasi</p><div class="ring-shell"><svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-track" cx="60" cy="60" r="52"></circle><circle class="ring-value" data-ring="extend" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="${(326.7*(1-Math.min(1,extensionLeft()/120))).toFixed(1)}"></circle></svg><div class="ring-center"><strong data-extension-clock>${formatClock(extensionLeft())}</strong><span>Sisa waktu</span></div></div><p class="small"><strong>Konfirmasi sebelum ${localTime(state.extensionDeadline)} WIB.</strong> Jika waktunya habis, kosongkan soket.</p></div>`,"warm extension-timer")+
         card(`<div class="spread"><div><strong>Tambah 1 kWh</strong><p class="small">Soket yang sama · satu kali perpanjangan</p></div><strong class="amount">${rupiah(2466)}</strong></div><p class="fine">Saldo simulasi ${rupiah(state.balance)}</p>`)+
         (state.extensionFailed?card(detail("warn","Saldo simulasi tidak cukup","Isi saldo melalui menu Simulasi sebelum batas waktu, atau akhiri sesi."),"rose"):"")+
         card(detail("plug","Biarkan motor tersambung","Pengisian dilanjutkan setelah pembayaran simulasi berhasil."));
@@ -1030,6 +1074,7 @@ function demoOptions(){
   if(phase==="extend")options.push(button("Lewati 2 menit","sim-extension-expire","secondary","clock"),button("Pengendara berikutnya menunggu","sim-waiter","secondary","people"),state.balance<2466?button("Pulihkan saldo simulasi","sim-refill","secondary","wallet"):button("Simulasikan saldo kurang","sim-low-balance","secondary","wallet"));
   options.push(button("Tambah antrean stasiun lain","sim-other-waiter","secondary","people"));
   if(state.presence&&state.presence.until>now())options.push(button("Kedaluwarsakan verifikasi lokasi","sim-expire-proof","secondary","clock"));
+  if(["station","onsite","join","outside","location-denied","location-weak"].includes(screen))options.push(button(queueEnabled(state.destination)?"Tutup antrean stasiun ini":"Buka antrean stasiun ini","sim-queue-toggle","secondary","warn"));
   options.push(button("Atur hasil lokasi","location-settings","secondary","pin"));
   return options;
 }
@@ -1054,7 +1099,7 @@ function openSheet(type){
       `<p class="fine queue-window">${icon("bell")} ${calledText(state.destination)}</p>`+
       (booking
         ? card(detail("plug",portLabel(state.destination,candidateSocket(state.destination)),`Soket tersedia sekarang. Tiket barumu #${lastTicket(state.destination)+1}.`))+'<p>Setelah memesan, kamu punya 5 menit untuk mengirim pembayaran.</p>'
-        : card(`<div class="spread"><div><p class="small">Posisi setelah bergabung</p><strong class="ticket">${queueCount(state.destination)+1}</strong></div><div><p class="small">Di depanmu</p><strong class="ticket">${queueCount(state.destination)} orang</strong></div></div><p class="fine">Tiket barumu #${lastTicket(state.destination)+1}.</p>`)+'<p>Setelah dipanggil, kamu punya 5 menit untuk mengirim pembayaran.</p><p class="small">Waktu tunggu belum tersedia.</p>'),
+        : card(`<div class="spread"><div><p class="small">Posisi setelah bergabung</p><strong class="ticket">${queueCount(state.destination)+1}</strong></div><div><p class="small">Di depanmu</p><strong class="ticket">${queueCount(state.destination)} orang</strong></div></div><p class="fine">Tiket barumu #${lastTicket(state.destination)+1}.</p>`)+'<p class="small">Kamu akan mendapat giliran otomatis saat soket yang cocok tersedia.</p><p>Setelah dipanggil, kamu punya 5 menit untuk mengirim pembayaran.</p><p class="small">Waktu tunggu belum tersedia.</p>'),
       button(booking?"Pesan soket":"Gabung antrean","confirm-join")+button("Kembali","close-sheet","secondary")],
     "location-settings":["Atur hasil lokasi",`<label for="location-mode">Respons lokasi simulasi</label><select id="location-mode" class="search"><option value="onsite">Di area stasiun</option>${Object.entries(locationIssues).map(([key,value])=>`<option value="${key}" ${key===state.locationMode?"selected":""}>${value[2]}</option>`).join("")}</select>`,button("Simpan","close-sheet")],
     guide:["Cara mengantre",card(timeline([["current","Cek status perimeter di stasiun","Pastikan kamu berada di dalam area."],["later","Tunggu soket yang cocok","Pantau posisi antrean."],["later","Lanjut saat dipanggil","Kirim pembayaran dalam 5 menit."]])),button("Mengerti","close-sheet")],
@@ -1094,6 +1139,7 @@ function tick(){
   if(state.phase==="extend"){
     if(!extensionLeft()){handover("expired");return;}
     document.querySelectorAll("[data-extension-clock]").forEach(node=>node.textContent=formatClock(extensionLeft()));
+    document.querySelectorAll('[data-ring="extend"]').forEach(node=>node.style.strokeDashoffset=(326.7*(1-Math.min(1,extensionLeft()/120))).toFixed(1));
     refreshUrgency();
   }
   if(state.phase==="charging"&&state.startedAt!==null){
@@ -1112,6 +1158,7 @@ function tick(){
     return;
   }
   document.querySelectorAll("[data-clock]").forEach(node=>node.textContent=timeLeft());
+  document.querySelectorAll('[data-ring="called"]').forEach(node=>node.style.strokeDashoffset=(326.7*(1-Math.min(1,seconds/300))).toFixed(1));
   if($("progress"))$("progress").style.width=seconds/3+"%";
   refreshUrgency();
   if(seconds<=60&&!state.reminder){
@@ -1207,6 +1254,7 @@ function operate(action){
     case "recheck-location":state.destination=state.site;go("station");return;
     case "location-settings":openSheet("location-settings");return;
     case "open-join":
+      if(!queueEnabled(state.destination)){alertText("Antrean stasiun ini sedang ditutup.");return;}
       if(!atStation(state.destination)){alertText("Cek lokasi dulu sebelum bergabung.");return;}
       if(!isCompatible(state.destination)){alertText("Konektor motor tidak cocok dengan soket stasiun ini.");return;}
       if(state.phase!=="none"&&!["expired","cancelled","complete"].includes(state.phase)&&!(state.phase==="failed"&&!state.deadline)){go(queueScreen());return;}
@@ -1222,7 +1270,7 @@ function operate(action){
       if(!isCompatible(state.destination)){keepView();alertText("Lokasi terverifikasi, tetapi konektor motor tidak cocok dengan soket stasiun ini.");return;}
       if(state.phase==="waiting"&&state.site!==state.destination){
         keepView();
-        alertText(targetAvailable()?"Lokasi terverifikasi. Lanjutkan pindah kapan saja.":"Soket tujuan penuh. Antrean lamamu masih aktif.");
+        alertText(!queueEnabled(state.destination)?"Antrean tujuan ditutup. Antrean lamamu masih aktif.":targetAvailable()?"Lokasi terverifikasi. Lanjutkan pindah kapan saja.":"Soket tujuan penuh. Antrean lamamu masih aktif.");
         return;
       }
       if(state.phase!=="none"&&!["expired","cancelled","complete"].includes(state.phase)&&!(state.phase==="failed"&&!state.deadline)){
@@ -1248,6 +1296,7 @@ function operate(action){
     case "directions":window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(stations[state.destination].map),"_blank","noopener,noreferrer");return;
     case "confirm-join":
       if(!state.verified||screen!=="join")return;
+      if(!queueEnabled(state.destination)){alertText("Antrean stasiun ini sedang ditutup.");return;}
       if(!atStation(state.destination)){state.verified=false;go("onsite");alertText("Verifikasi lokasi sudah habis. Cek lokasi lagi.");return;}
       if(!isCompatible(state.destination)){alertText("Konektor motor tidak cocok dengan soket stasiun ini.");return;}
       if(["waiting","called","charging","pending","ready","fault","extend","handover"].includes(state.phase)||(state.phase==="failed"&&state.deadline)){go(queueScreen());return;}
@@ -1302,6 +1351,17 @@ function operate(action){
       keepView();
       alertText("Verifikasi lokasi kedaluwarsa. Cek lokasi lagi.");
       return;
+    case "queue-closed":
+      alertText("Antrean stasiun ini sedang ditutup. Cek lagi nanti atau pilih stasiun lain.");
+      return;
+    case "sim-queue-toggle":{
+      const meta=stationMeta(state.destination);
+      meta.queueEnabled=!queueEnabled(state.destination);
+      if($("sheet").open)$("sheet").close();
+      keepView();
+      alertText(state.destination+" · antrean "+(meta.queueEnabled?"dibuka.":"ditutup."));
+      return;
+    }
     case "sim-reminder":
       if($("sheet").open)$("sheet").close();clockShift+=Math.max(0,remaining()-60)*1000;tick();return;
     case "sim-expire":
