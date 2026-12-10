@@ -861,7 +861,7 @@ function stationActionCard(name){
       note="Sesi aktif di "+state.site+". Selesaikan sebelum bergabung di sini.";
     }
   } else if(!enabled){
-    cta=button("Antrean ditutup sementara","queue-closed","secondary block","clock");
+    cta=`<button class="btn secondary block" disabled aria-disabled="true">${icon("clock")}Antrean ditutup sementara</button>`;
     note="Kamu tetap bisa melihat soket. Gabung antrean dibuka lagi oleh petugas stasiun.";
   } else if(loc.inside&&compatible){
     const booking=targetAvailable();
@@ -907,7 +907,7 @@ function stationRows(){
   });
   return '<div class="compact-list station-directory">'+rows.join("")+"</div>";
 }
-const searchBox = '<label class="visually-hidden" for="search">Cari stasiun</label><input type="search" class="search" id="search" placeholder="Cari lokasi pengisian" autocomplete="off">';
+const searchBox = '<label class="visually-hidden" for="search">Cari lokasi pengisian</label><input type="search" class="search" id="search" placeholder="Cari lokasi pengisian" autocomplete="off">';
 function mainContent(){
   const leader = aheadAt(state.site) ? aheadAt(state.site)+" orang di depanmu" : "Kamu berikutnya";
   
@@ -915,7 +915,7 @@ function mainContent(){
     case "home":{
       const summaries={waiting:leader,called:"Giliranmu tiba",fault:"Menunggu soket pengganti",pending:"Pembayaran diperiksa",ready:state.pendingFault?"Menunggu soket pengganti":"Sambungkan motor untuk mulai",charging:"Pengisian sedang berjalan",extend:"Perpanjang pengisian",handover:"Waktunya kosongkan soket",expired:"Giliranmu berakhir",failed:"Pembayaran gagal",complete:"Pengisian selesai"};
       const active=summaries[state.phase];
-      const top = active ? card(`<div class="spread"><div class="row"><span class="glyph">${icon(state.phase==="charging"?"bolt":state.phase==="called"?"clock":"people")}</span><div>${badge(state.phase==="waiting"?"Antrean aktif":"Status sesi")}<p class="small" style="margin-top:4px">${state.site}</p></div></div><span class="ticket">#${state.ticket}</span></div><h2 class="title" style="margin:8px 0">${active}</h2>${state.phase==="waiting"?`<p class="small">Kami kabari saat soket siap untukmu.</p><p class="fine queue-window">${icon("bell")} ${calledText(state.site)}</p>`:state.phase==="extend"?`<p class="small">Sisa waktu <strong data-extension-clock>${formatClock(extensionLeft())}</strong></p>`:""}${state.phase==="called" ? `<p class="small">Sisa waktu <strong data-clock>${timeLeft()}</strong></p>`:""}${button(state.phase==="waiting"?"Lihat antrean":state.phase==="charging"?"Pantau pengisian":state.phase==="extend"?"Lihat perpanjangan":"Lihat status","queue","block","arrow")}`,"home-ticket mint stack") : "";
+      const top = active ? card(`<div class="spread"><div class="row"><span class="glyph">${icon(state.phase==="charging"?"bolt":state.phase==="called"?"clock":"people")}</span><div>${badge(state.phase==="waiting"?"Antrean aktif":"Status sesi")}<p class="small" style="margin-top:4px">${state.site}</p></div></div><span class="ticket">#${state.ticket}</span></div><h2 class="title" style="margin:8px 0">${active}</h2>${state.phase==="waiting"?`<p class="small">Kami kabari saat soket siap untukmu.</p><p class="fine queue-window">${icon("bell")} ${calledText(state.site)}</p>`:state.phase==="extend"?`<p class="small">Sisa waktu <strong data-extension-clock>${formatClock(extensionLeft())}</strong></p><p class="fine queue-window">${icon("clock")} Konfirmasi sebelum ${localTime(state.extensionDeadline)} WIB</p>`:""}${state.phase==="called" ? `<p class="small">Sisa waktu <strong data-clock>${timeLeft()}</strong></p><p class="fine queue-window">${icon("clock")} Bayar sebelum ${localTime(state.deadline)} WIB</p>`:""}${button(state.phase==="waiting"?"Lihat antrean":state.phase==="charging"?"Pantau pengisian":state.phase==="extend"?"Lihat perpanjangan":"Lihat status","queue","block","arrow")}`,"home-ticket mint stack") : "";
       return [title("Mau ngecas di mana?"),searchBox,top,`<div class="spread"><h3 class="section">Stasiun terdekat</h3>${button("Lihat semua","locations","plain")}</div>`,stationRows(),`<div class="grid3">${button("Check-in","nearby","secondary shortcut","pin")}${button("Sewa motor","rent","secondary shortcut","bike")}${button("Bantuan","help","secondary shortcut","headset")}</div>`,`<article class="promo">${photo("promo-img")}<div><strong>Charging dekat.<br>Perjalanan lancar.</strong><p class="fine">Cari soket yang cocok dengan motormu.</p></div></article>`].join("");
     }
     case "locations":return title("Cari stasiun","Bandingkan jarak, soket yang tersedia, tarif, dan jumlah pengendara yang menunggu.")+searchBox+stationRows();
@@ -1126,10 +1126,18 @@ function refreshUrgency(){
 function tick(){
   if(state.presence){
     if(state.presence.until<=now()){
+      const joinWasOpen=$("sheet").open&&sheetType==="join";
+      const stationScreens=["station","onsite","join","outside","location-denied","location-weak"];
       state.presence=null;state.verified=false;
       if(state.locationAttempt?.result==="inside")state.locationAttempt.result="expired";
-      if($("sheet").open&&sheetType==="join")$("sheet").close();
-      if(["station","onsite","join","outside","location-denied","location-weak"].includes(screen))keepView();
+      if(joinWasOpen)$("sheet").close();
+      if(stationScreens.includes(screen))keepView();
+      if(joinWasOpen||stationScreens.includes(screen)){
+        alertText("Bukti lokasi sudah habis. Cek lokasi lagi.");
+        const announcer=$("announce");
+        if(announcer)announcer.textContent="Bukti lokasi sudah habis. Cek lokasi lagi.";
+        if(joinWasOpen)(document.querySelector('[data-do="check-location-now"]')||$("view")).focus({preventScroll:true});
+      }
     }
   }
   if(state.phase==="extend"){
@@ -1340,7 +1348,7 @@ function operate(action){
       if(!available)return;
       state.socket=available;reserve();go("called");return;
     case "sim-expire-proof":
-      if(state.presence)state.presence.until=now()-1;
+      state.presence=null;
       if(state.locationAttempt?.result==="inside")state.locationAttempt.result="expired";
       state.verified=false;
       if($("sheet").open)$("sheet").close();
