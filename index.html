@@ -612,7 +612,7 @@ const canExtend = () => state.phase==="extend" && extensionLeft()>0 && !state.ex
 const locationIssues = {
   outside:["Kamu belum berada di stasiun","Datang ke stasiun ini, lalu cek lokasi lagi.","Di luar area"],
   "location-denied":["Akses lokasi belum diizinkan","Izinkan akses lokasi di pengaturan perangkat, lalu coba lagi di stasiun.","Izin ditolak"],
-  "location-weak":["Lokasi belum cukup akurat","Coba di area terbuka atau hubungi petugas stasiun untuk verifikasi.","Akurasi rendah"]
+  "location-weak":["Lokasi belum cukup akurat","Coba di area terbuka atau hubungi petugas stasiun.","Akurasi rendah"]
 };
 const endingCopy = {
   expired:"Batas 2 menit sudah habis. Sesi tidak bisa diperpanjang.",
@@ -798,11 +798,11 @@ function locationState(name){
   const radius=stations[name].radius;
   let label="Belum dicek",tone="neutral",copy="Kami cek apakah kamu berada di dalam perimeter stasiun sebelum bergabung. Demo ini memakai lokasi simulasi.",detail=`Perimeter ±${radius} m · cek lokasi sebelum bergabung.`;
   if(inside){
-    label="Di dalam area";tone="";copy="Kamu berada di dalam perimeter stasiun. Verifikasi berlaku 60 detik dan dipakai saat konfirmasi.";
-    detail=`Terverifikasi ${localTime(attempt?.at??now())} WIB · sisa <strong class="presence-clock" data-presence-clock>${formatClock(presenceLeft())}</strong>`;
+    label="Di dalam area";tone="";copy="Kamu berada di dalam perimeter stasiun. Kamu bisa bergabung sekarang.";
+    detail=`Di dalam perimeter ±${radius} m.`;
   } else if(attempt?.result==="inside"||attempt?.result==="expired"){
-    label="Perlu cek ulang";tone="warn";copy="Verifikasi lokasi sebelumnya sudah habis. Cek lagi sebelum bergabung.";
-    detail="Verifikasi berlaku 60 detik.";
+    label="Perlu cek ulang";tone="warn";copy="Kamu perlu cek lokasi lagi sebelum bergabung.";
+    detail="Sudah lewat 60 detik sejak cek terakhir.";
   } else if(attempt && locationStatus[attempt.result]){
     const issue=locationStatus[attempt.result];
     label=issue.label;tone=issue.tone;copy=issue.copy;
@@ -814,7 +814,7 @@ function radiusVisual(name){
   const s=locationState(name);
   const mode=s.inside?"inside":s.attempt?.result==="outside"?"outside":"unknown";
   const youPos=s.inside?"left:63%;top:38%":"left:80%;top:74%";
-  const caption=s.inside?`±40 m / ${s.radius} m`:mode==="outside"?`${s.radius+60} m / ${s.radius} m`:`Belum dicek / ${s.radius} m`;
+  const caption=s.inside?`±40 m / ${s.radius} m`:mode==="outside"?`${s.radius+60} m / ${s.radius} m`:s.attempt?`Jarak belum diketahui / ${s.radius} m`:`Belum dicek / ${s.radius} m`;
   const youPoint=mode==="unknown"?"":`<span class="radius-point" style="${youPos}"><span class="radius-dot you-dot"></span><span class="point-label">Anda</span></span>`;
   return `<div class="radius-visual ${mode}" aria-hidden="true"><span class="radius-ring"></span><span class="radius-point" style="left:50%;top:50%"><span class="radius-dot station-dot"></span><span class="point-label">Stasiun</span></span>${youPoint}<span class="radius-caption">${caption}</span></div>`;
 }
@@ -875,7 +875,10 @@ function stationActionCard(name){
     cta=button("Konektor belum cocok","connector","secondary block","bike");
     note="Stasiun ini menyediakan "+stations[name].connector+".";
   } else {
-    cta=button(loc.label==="Perlu cek ulang"?"Cek lokasi lagi":"Cek lokasi sekarang","check-location-now","block","pin");
+    cta=button(loc.attempt?"Cek lokasi lagi":"Cek lokasi sekarang","check-location-now","block","pin");
+    if(loc.attempt?.result==="outside")note="Gabung antrean tersedia saat kamu berada di dalam area stasiun.";
+    else if(loc.attempt?.result==="location-denied")note="Gabung antrean tersedia setelah izin lokasi diberikan.";
+    else if(loc.attempt?.result==="location-weak")note="Gabung antrean tersedia setelah lokasi cukup akurat.";
   }
   const demo=loc.attempt&&!loc.inside?button("Ubah hasil lokasi","location-settings","plain"):"";
   return card(`<div class="action-head"><div class="action-badges">${badge(free?`${free} soket tersedia`:"Stasiun penuh",free?"":"warn")}${enabled?"":badge("Antrean ditutup","warn")}${free&&queueHere?badge("Antrean diprioritaskan","warn"):""}${compatible?"":badge("Konektor berbeda","warn")}</div>${queueLabel(name)}</div>
@@ -1073,7 +1076,7 @@ function demoOptions(){
   if(phase==="charging")options.push(button("Capai target energi","sim-finish","secondary","check"),button("Pengendara berikutnya menunggu","sim-waiter","secondary","people"));
   if(phase==="extend")options.push(button("Lewati 2 menit","sim-extension-expire","secondary","clock"),button("Pengendara berikutnya menunggu","sim-waiter","secondary","people"),state.balance<2466?button("Pulihkan saldo simulasi","sim-refill","secondary","wallet"):button("Simulasikan saldo kurang","sim-low-balance","secondary","wallet"));
   options.push(button("Tambah antrean stasiun lain","sim-other-waiter","secondary","people"));
-  if(state.presence&&state.presence.until>now())options.push(button("Kedaluwarsakan verifikasi lokasi","sim-expire-proof","secondary","clock"));
+  if(state.presence&&state.presence.until>now())options.push(button("Kedaluwarsakan bukti lokasi","sim-expire-proof","secondary","clock"));
   if(["station","onsite","join","outside","location-denied","location-weak"].includes(screen))options.push(button(queueEnabled(state.destination)?"Tutup antrean stasiun ini":"Buka antrean stasiun ini","sim-queue-toggle","secondary","warn"));
   options.push(button("Atur hasil lokasi","location-settings","secondary","pin"));
   return options;
@@ -1094,7 +1097,7 @@ function openSheet(type){
   const dialogs={
     leave:[state.phase==="called"?"Lewati giliran?":"Keluar dari antrean?",`<p class="small">${state.site} · Nomor #${state.ticket}</p><p>Posisimu akan dilepas. Jika bergabung lagi, kamu mendapat urutan baru.</p>`,button("Tetap antre","close-sheet")+button(state.phase==="called"?"Lewati giliran":"Keluar antrean","confirm-leave","danger")],
     join:[booking?"Pesan soket?":"Gabung antrean?",
-      card(detail("check","Lokasi stasiun terverifikasi",state.destination+" · "+state.connector+" · berlaku s.d. "+(state.presence?localTime(state.presence.until):"—")+" WIB"),"mint")+
+      card(detail("check","Di dalam area stasiun",state.destination+" · "+state.connector),"mint")+
       `<p class="fine queue-window">${icon("clock")} ${queueWindowText(state.destination)}</p>`+
       `<p class="fine queue-window">${icon("bell")} ${calledText(state.destination)}</p>`+
       (booking
@@ -1267,17 +1270,17 @@ function operate(action){
         keepView();return;
       }
       verifyPresence(state.destination);state.verified=true;
-      if(!isCompatible(state.destination)){keepView();alertText("Lokasi terverifikasi, tetapi konektor motor tidak cocok dengan soket stasiun ini.");return;}
+      if(!isCompatible(state.destination)){keepView();alertText("Kamu di dalam area, tetapi konektor motor tidak cocok dengan soket stasiun ini.");return;}
       if(state.phase==="waiting"&&state.site!==state.destination){
         keepView();
-        alertText(!queueEnabled(state.destination)?"Antrean tujuan ditutup. Antrean lamamu masih aktif.":targetAvailable()?"Lokasi terverifikasi. Lanjutkan pindah kapan saja.":"Soket tujuan penuh. Antrean lamamu masih aktif.");
+        alertText(!queueEnabled(state.destination)?"Antrean tujuan ditutup. Antrean lamamu masih aktif.":targetAvailable()?"Kamu di dalam area. Lanjutkan pindah kapan saja.":"Soket tujuan penuh. Antrean lamamu masih aktif.");
         return;
       }
       if(state.phase!=="none"&&!["expired","cancelled","complete"].includes(state.phase)&&!(state.phase==="failed"&&!state.deadline)){
         keepView();alertText("Kamu masih punya antrean atau sesi aktif di "+state.site+".");return;
       }
       if(["outside","location-denied","location-weak"].includes(screen)){go("station");return;}
-      keepView();alertText("Lokasi terverifikasi. Kamu bisa bergabung dalam 60 detik.");return;
+      keepView();alertText("Kamu di dalam area. Kamu bisa bergabung sekarang.");return;
     }
     case "home":case "station":case "onsite":case "locations":go(action);return;
     case "back":operate(backTargets[screen]||"home");return;
@@ -1297,7 +1300,7 @@ function operate(action){
     case "confirm-join":
       if(!state.verified||screen!=="join")return;
       if(!queueEnabled(state.destination)){alertText("Antrean stasiun ini sedang ditutup.");return;}
-      if(!atStation(state.destination)){state.verified=false;go("onsite");alertText("Verifikasi lokasi sudah habis. Cek lokasi lagi.");return;}
+      if(!atStation(state.destination)){state.verified=false;go("onsite");alertText("Bukti lokasi sudah habis. Cek lokasi lagi.");return;}
       if(!isCompatible(state.destination)){alertText("Konektor motor tidak cocok dengan soket stasiun ini.");return;}
       if(["waiting","called","charging","pending","ready","fault","extend","handover"].includes(state.phase)||(state.phase==="failed"&&state.deadline)){go(queueScreen());return;}
       const openSocket=targetAvailable()?candidateSocket(state.destination):undefined;
@@ -1318,7 +1321,7 @@ function operate(action){
     case "confirm-switch":
       if(state.phase!=="waiting"||state.site===state.destination)return;
       if(!targetAvailable()){go("waiting");alertText("Soket tujuan belum bisa dipesan. Antrean lamamu tetap aktif.");return;}
-      if(!atStation(state.destination)){go("onsite");alertText("Verifikasi lokasi sudah habis. Cek lokasi lagi.");return;}
+      if(!atStation(state.destination)){go("onsite");alertText("Bukti lokasi sudah habis. Cek lokasi lagi.");return;}
       state.presence=null;state.verified=false;
       removeRider(state.site);
       state.socket=candidateSocket(state.destination);state.ticket=nextTicket(state.destination);state.site=state.destination;state.order++;reserve();go("called");return;
@@ -1349,7 +1352,7 @@ function operate(action){
       state.verified=false;
       if($("sheet").open)$("sheet").close();
       keepView();
-      alertText("Verifikasi lokasi kedaluwarsa. Cek lokasi lagi.");
+      alertText("Bukti lokasi sudah habis. Cek lokasi lagi.");
       return;
     case "queue-closed":
       alertText("Antrean stasiun ini sedang ditutup. Cek lagi nanti atau pilih stasiun lain.");
@@ -1452,7 +1455,7 @@ function operate(action){
         return;
       }
       if(!state.connected){handover("ended");return;}
-      if(state.locationMode!=="onsite"){alertText("Lokasi belum terverifikasi. Pastikan kamu masih di stasiun.");return;}
+      if(state.locationMode!=="onsite"){alertText("Cek lokasi dulu. Pastikan kamu masih di stasiun.");return;}
       if(state.balance<2466){state.extensionFailed=true;keepView();return;}
       state.balance-=2466;
       state.extensionUsed=true;state.extensionDeadline=null;
